@@ -85,8 +85,9 @@ h2{font-size:1.5rem;margin:56px 0 16px;letter-spacing:-.01em}
 .meta{display:flex;gap:8px;flex-wrap:wrap}
 .meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--glass2);border:1px solid var(--line)}
 .meta .ver{color:var(--k);font-weight:700}
-.actions{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center}
-.actions .btn{padding:8px 14px;font-size:.9rem;border-radius:10px}
+.actions{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:stretch}
+.actions .btn{grid-column:span 2;justify-content:center;text-align:center;padding:9px 6px;font-size:.9rem;border-radius:10px;white-space:nowrap}
+.actions .btn:nth-child(n+4){grid-column:span 3}
 .actions a.link{color:var(--muted);font-size:.9rem;text-decoration:none;padding:6px 4px}
 .actions a.link:hover{color:var(--text);text-decoration:underline}
 .share.ok{border-color:var(--ok);color:var(--ok)}
@@ -244,12 +245,12 @@ var I18N = {
     h2_stats:"Statistiques GitHub",l_int:"intégrations",l_stars:"étoiles GitHub",l_dl:"téléchargements (toutes versions)",l_forks:"forks",
     h2_dl:"Téléchargements par intégration",
     foot:"Un bug ou une idée ? Ouvre une issue sur le dépôt concerné.",
-    install:"Installer",repo:"Dépôt ↗",bug:"Signaler un bug",rel:"Versions",share:"🔗 Partager",copied:"✓ Lien copié",
+    install:"📦 Installer",repo:"📂 Dépôt ↗",bug:"Signaler un bug",rel:"Versions",share:"🔗 Partager",copied:"✓ Lien copié",
     theme_light:"Passer en thème clair",theme_dark:"Passer en thème sombre",
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
     asof_live:"Chiffres en direct (GitHub). Téléchargements = toutes les versions publiées.",
-    locale:"fr-FR",details:"Détails",bmc:"Buy Me a Coffee",paypal:"Don PayPal",preview:"🖼 Aperçu",close:"Fermer",shotalt:"Capture d'écran de ",back:"← Toutes les intégrations",latest:"Dernière version",published:"publiée le ",h_hist:"Historique des versions",histNote:function(d,l){return "Les 3 dernières versions (relevé du "+d+(l?", actualisé chaque jour":"")+"). Notes complètes sur GitHub."},h_health:"Santé du dépôt",healthNote:function(d,l){return "Derniers workflows terminés (relevé du "+d+(l?", actualisé chaque jour":"")+") ; ce n'est pas un état en temps réel."},ok:"réussi",ko:"échec",na:"inconnu",lastAct:"Dernière activité : ",h_links:"Liens",h_stat:"Chiffres",docs:"Documentation",readme:"README",issues:"Signaler un bug",rels:"Toutes les versions",stars:"étoiles",forks:"forks",dl:"téléchargements",nf:"Intégration introuvable."},
+    locale:"fr-FR",details:"🔎 Détails",bmc:"Buy Me a Coffee",paypal:"Don PayPal",preview:"🖼 Aperçu",close:"Fermer",shotalt:"Capture d'écran de ",back:"← Toutes les intégrations",latest:"Dernière version",published:"publiée le ",h_hist:"Historique des versions",histNote:function(d,l){return "Les 3 dernières versions (relevé du "+d+(l?", actualisé chaque jour":"")+"). Notes complètes sur GitHub."},h_health:"Santé du dépôt",healthNote:function(d,l){return "Derniers workflows terminés (relevé du "+d+(l?", actualisé chaque jour":"")+") ; ce n'est pas un état en temps réel."},ok:"réussi",ko:"échec",na:"inconnu",lastAct:"Dernière activité : ",h_links:"Liens",h_stat:"Chiffres",docs:"Documentation",readme:"README",issues:"Signaler un bug",rels:"Toutes les versions",stars:"étoiles",forks:"forks",dl:"téléchargements",nf:"Intégration introuvable."},
   en:{skip:"Skip to content",nav_label:"Main navigation",nav_int:"Integrations",nav_upd:"Updates",nav_stats:"Statistics",
     h1:"Home Assistant integrations, easy to install",
     lead:"Six open-source integrations available in the Home Assistant Marketplace: cooking, pellet heating, TV, interface, memories and updates.",
@@ -261,12 +262,12 @@ var I18N = {
     h2_stats:"GitHub statistics",l_int:"integrations",l_stars:"GitHub stars",l_dl:"downloads (all versions)",l_forks:"forks",
     h2_dl:"Downloads per integration",
     foot:"A bug or an idea? Open an issue on the relevant repository.",
-    install:"Install",repo:"Repository ↗",bug:"Report a bug",rel:"Releases",share:"🔗 Share",copied:"✓ Link copied",
+    install:"📦 Install",repo:"📂 Repository ↗",bug:"Report a bug",rel:"Releases",share:"🔗 Share",copied:"✓ Link copied",
     theme_light:"Switch to light theme",theme_dark:"Switch to dark theme",
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
     asof_live:"Live figures (GitHub). Downloads = all published releases.",
-    locale:"en-GB",details:"Details",bmc:"Buy Me a Coffee",paypal:"PayPal donation",preview:"🖼 Preview",close:"Close",shotalt:"Screenshot of ",back:"← All integrations",latest:"Latest version",published:"published on ",h_hist:"Version history",histNote:function(d,l){return "The 3 latest versions (read on "+d+(l?", refreshed daily":"")+"). Full notes on GitHub."},h_health:"Repository health",healthNote:function(d,l){return "Latest completed workflows (read on "+d+(l?", refreshed daily":"")+"); not a live status."},ok:"passed",ko:"failed",na:"unknown",lastAct:"Last activity: ",h_links:"Links",h_stat:"Figures",docs:"Documentation",readme:"README",issues:"Report a bug",rels:"All releases",stars:"stars",forks:"forks",dl:"downloads",nf:"Integration not found."}
+    locale:"en-GB",details:"🔎 Details",bmc:"Buy Me a Coffee",paypal:"PayPal donation",preview:"🖼 Preview",close:"Close",shotalt:"Screenshot of ",back:"← All integrations",latest:"Latest version",published:"published on ",h_hist:"Version history",histNote:function(d,l){return "The 3 latest versions (read on "+d+(l?", refreshed daily":"")+"). Full notes on GitHub."},h_health:"Repository health",healthNote:function(d,l){return "Latest completed workflows (read on "+d+(l?", refreshed daily":"")+"); not a live status."},ok:"passed",ko:"failed",na:"unknown",lastAct:"Last activity: ",h_links:"Links",h_stat:"Figures",docs:"Documentation",readme:"README",issues:"Report a bug",rels:"All releases",stars:"stars",forks:"forks",dl:"downloads",nf:"Integration not found."}
 };
 var lang = 'fr';
 try { var sv = localStorage.getItem('lang'); if (sv==='fr'||sv==='en') lang = sv; else if (!/^fr/i.test(navigator.language||'fr')) lang = 'en'; } catch(e){}
@@ -305,7 +306,7 @@ function cardHtml(r){
   return '<article class="card" style="--k:'+r.k+'"><div class="top"><div class="ico" aria-hidden="true">'+r.ico+'</div><div><h3>'+esc(r.name)+'</h3><span class="tag">'+T['c_'+r.cat]+'</span></div></div>'
     + '<p>'+esc(r.desc[lang])+'</p>'
     + '<div class="meta"><span class="ver">'+esc(r.ver)+'</span><span>⭐ '+r.stars+'</span><span>⬇ '+r.dl+'</span></div>'
-    + '<div class="actions"><a class="btn primary" href="#/p/'+r.repo+'">'+T.details+'</a>'
+    + '<div class="actions"><a class="btn" href="#/p/'+r.repo+'">'+T.details+'</a>'
     + '<a class="btn" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>'
     + (r.shot ? '<button type="button" class="btn preview" data-repo="'+r.repo+'">'+T.preview+'</button>' : '')
     + '<a class="btn" target="_blank" rel="noopener" href="https://github.com/cyclope205/'+r.repo+'">'+T.repo+'</a>'
