@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300e0ff'/%3E%3Cstop offset='.55' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ff3d9a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14 12 32h6v16h28V32h6z' fill='white'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="cyclope205 – Intégrations Home Assistant">
-<meta property="og:description" content="Six intégrations Home Assistant open source, disponibles dans la bibliothèque officielle HACS.">
+<meta property="og:description" content="Six intégrations Home Assistant open source, disponibles dans le Marketplace.">
 <meta property="og:url" content="https://cyclope205.github.io/">
 <meta property="og:image" content="https://cyclope205.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta name="twitter:image" content="https://cyclope205.github.io/og-image.png">
 <meta name="color-scheme" content="dark light">
 <script>try{var th=localStorage.getItem('theme');if(th!=='light'&&th!=='dark')th=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=th}catch(e){document.documentElement.dataset.theme='dark'}</script>
-<meta name="description" content="Mes intégrations Home Assistant disponibles dans la bibliothèque officielle HACS : recettes, granulés, TNT, raccourcis, anniversaires, traduction des changelogs.">
+<meta name="description" content="Mes intégrations Home Assistant disponibles dans le Marketplace : recettes, granulés, TNT, raccourcis, anniversaires, traduction des changelogs.">
 <style>
 :root{
   --bg:#0a0e1f;--bg2:#101734;--text:#eef1ff;--muted:#a3adcf;--faint:#7d88ad;
@@ -151,9 +151,9 @@ footer a{color:var(--accent)}
 <main id="main"><div class="wrap" id="top"><div id="home">
 
   <section class="hero">
-    <span class="eyebrow">Home Assistant · HACS</span>
+    <span class="eyebrow">Home Assistant · Marketplace</span>
     <h1 data-i18n="h1">Des intégrations Home Assistant, simples à installer</h1>
-    <p class="lead" data-i18n="lead">Six intégrations open source disponibles dans la bibliothèque officielle HACS : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.</p>
+    <p class="lead" data-i18n="lead">Six intégrations open source disponibles dans le Marketplace de Home Assistant : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.</p>
     <div class="cta"><a class="btn primary" href="#integrations" data-i18n="cta1">Découvrir les intégrations</a><a class="btn" href="https://github.com/cyclope205" data-i18n="cta2">Voir sur GitHub</a></div>
   </section>
 
@@ -173,7 +173,6 @@ footer a{color:var(--accent)}
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
     <p class="note" data-i18n="catNote">Catégories : classement éditorial, non issu de GitHub.</p>
-    <p class="prereq" data-i18n="prereq" data-html><strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.</p>
   </section>
 
   <section id="updates">
@@ -236,17 +235,16 @@ REPOS.forEach(function(r){ var e = EXTRA[r.repo]; for (var k in e) r[k] = e[k]; 
 var I18N = {
   fr:{skip:"Aller au contenu",nav_label:"Navigation principale",nav_int:"Intégrations",nav_upd:"Mises à jour",nav_stats:"Statistiques",
     h1:"Des intégrations Home Assistant, simples à installer",
-    lead:"Six intégrations open source disponibles dans la bibliothèque officielle HACS : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.",
+    lead:"Six intégrations open source disponibles dans le Marketplace de Home Assistant : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.",
     cta1:"Découvrir les intégrations",cta2:"Voir sur GitHub",h2_int:"Intégrations",search:"Rechercher une intégration…",
     c_all:"Toutes",c_kitchen:"Cuisine",c_energy:"Énergie",c_media:"Multimédia",c_family:"Famille",c_tools:"Outils",
     count1:" intégration",countN:" intégrations",none:"Aucune intégration ne correspond à ta recherche.",
     catNote:"Catégories : classement éditorial, non issu de GitHub.",
-    prereq:"<strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.",
     h2_upd:"Dernières mises à jour",notes:"Notes de version",today:"aujourd'hui",yest:"hier",ago:function(n){return "il y a "+n+" jours"},
     h2_stats:"Statistiques GitHub",l_int:"intégrations",l_stars:"étoiles GitHub",l_dl:"téléchargements (toutes versions)",l_forks:"forks",
     h2_dl:"Téléchargements par intégration",
     foot:"Un bug ou une idée ? Ouvre une issue sur le dépôt concerné.",
-    install:"Installer dans HACS",repo:"Dépôt ↗",bug:"Signaler un bug",rel:"Versions",share:"🔗 Partager",copied:"✓ Lien copié",
+    install:"Installer",repo:"Dépôt ↗",bug:"Signaler un bug",rel:"Versions",share:"🔗 Partager",copied:"✓ Lien copié",
     theme_light:"Passer en thème clair",theme_dark:"Passer en thème sombre",
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
@@ -254,17 +252,16 @@ var I18N = {
     locale:"fr-FR",details:"Détails",bmc:"Buy Me a Coffee",paypal:"Don PayPal",preview:"🖼 Aperçu",close:"Fermer",shotalt:"Capture d'écran de ",back:"← Toutes les intégrations",latest:"Dernière version",published:"publiée le ",h_hist:"Historique des versions",histNote:function(d,l){return "Les 3 dernières versions (relevé du "+d+(l?", actualisé chaque jour":"")+"). Notes complètes sur GitHub."},h_health:"Santé du dépôt",healthNote:function(d,l){return "Derniers workflows terminés (relevé du "+d+(l?", actualisé chaque jour":"")+") ; ce n'est pas un état en temps réel."},ok:"réussi",ko:"échec",na:"inconnu",lastAct:"Dernière activité : ",h_links:"Liens",h_stat:"Chiffres",docs:"Documentation",readme:"README",issues:"Signaler un bug",rels:"Toutes les versions",stars:"étoiles",forks:"forks",dl:"téléchargements",nf:"Intégration introuvable."},
   en:{skip:"Skip to content",nav_label:"Main navigation",nav_int:"Integrations",nav_upd:"Updates",nav_stats:"Statistics",
     h1:"Home Assistant integrations, easy to install",
-    lead:"Six open-source integrations available in the official HACS library: cooking, pellet heating, TV, interface, memories and updates.",
+    lead:"Six open-source integrations available in the Home Assistant Marketplace: cooking, pellet heating, TV, interface, memories and updates.",
     cta1:"Discover the integrations",cta2:"View on GitHub",h2_int:"Integrations",search:"Search an integration…",
     c_all:"All",c_kitchen:"Kitchen",c_energy:"Energy",c_media:"Media",c_family:"Family",c_tools:"Tools",
     count1:" integration",countN:" integrations",none:"No integration matches your search.",
     catNote:"Categories: editorial grouping, not from GitHub.",
-    prereq:"<strong>Prerequisite:</strong> HACS must be installed in your Home Assistant.",
     h2_upd:"Latest updates",notes:"Release notes",today:"today",yest:"yesterday",ago:function(n){return n+" days ago"},
     h2_stats:"GitHub statistics",l_int:"integrations",l_stars:"GitHub stars",l_dl:"downloads (all versions)",l_forks:"forks",
     h2_dl:"Downloads per integration",
     foot:"A bug or an idea? Open an issue on the relevant repository.",
-    install:"Install in HACS",repo:"Repository ↗",bug:"Report a bug",rel:"Releases",share:"🔗 Share",copied:"✓ Link copied",
+    install:"Install",repo:"Repository ↗",bug:"Report a bug",rel:"Releases",share:"🔗 Share",copied:"✓ Link copied",
     theme_light:"Switch to light theme",theme_dark:"Switch to dark theme",
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
