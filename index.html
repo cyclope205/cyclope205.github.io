@@ -60,9 +60,6 @@ h2{font-size:1.65rem;margin:58px 0 20px}
 .card{position:relative;padding:22px;border:1px solid var(--border);background:var(--card);border-radius:18px;
   display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--k)}
-.shot{display:block;margin:-22px -22px 6px;height:190px;overflow:hidden;background:#0b0f26;border-bottom:1px solid var(--border)}
-.shot img{display:block;width:100%;height:100%;object-fit:cover}
-.card.has-shot .tag{background:rgba(8,11,26,.82);backdrop-filter:blur(6px)}
 .card:hover{transform:translateY(-5px);border-color:var(--k);box-shadow:0 14px 34px -14px var(--k)}
 .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.7rem;
   background:color-mix(in srgb,var(--k) 22%,transparent)}
@@ -143,19 +140,19 @@ footer a{color:var(--c1);text-decoration:none}
 <script>
 // Données de secours (relevées le 9 déc. 2026). La page les remplace par les valeurs en direct si les API répondent.
 var REPOS = [
-  {repo:"recettes-express", shot:"https://raw.githubusercontent.com/cyclope205/recettes-express/HEAD/screenshots/84f87155-FullSizeRender.jpeg", pos:"top",       id:1363847278, name:"Recettes Express",       ico:"🍳", k:"var(--c4)", stars:5,  forks:0, dl:311,  ver:"v1.12.24",
+  {repo:"recettes-express",       id:1363847278, name:"Recettes Express",       ico:"🍳", k:"var(--c4)", stars:5,  forks:0, dl:311,  ver:"v1.12.24",
    desc:{fr:"Suggestions de recettes à partir des aliments du frigo et du garde-manger (ajout par photo + IA), avec déduction du stock.",
          en:"Recipe suggestions based on what is in your fridge and pantry (add items by photo + AI), with automatic stock deduction."}},
-  {repo:"suivi-stock-pellet", shot:"https://raw.githubusercontent.com/cyclope205/suivi-stock-pellet/HEAD/docs/screenshots/14cb9b1e-5d83-4699-bca6-31c668aad8eb-IMG_7579.jpeg", pos:"center",     id:1354620956, name:"Suivi stock pellet",     ico:"🔥", k:"var(--c6)", stars:7,  forks:0, dl:2003,  ver:"v1.13.24",
+  {repo:"suivi-stock-pellet",     id:1354620956, name:"Suivi stock pellet",     ico:"🔥", k:"var(--c6)", stars:7,  forks:0, dl:2003,  ver:"v1.13.24",
    desc:{fr:"Suivi du stock, de la consommation et des achats de granulés de bois pour Home Assistant, avec carte Lovelace intégrée.",
          en:"Track wood pellet stock, consumption and purchases in Home Assistant, with a built-in Lovelace card."}},
-  {repo:"programme-tnt-fr", shot:"https://raw.githubusercontent.com/cyclope205/programme-tnt-fr/HEAD/docs/screenshots/96c088c2-e5b1-4f81-9209-3de153b757a9-FullSizeRender.jpeg", pos:"top",       id:1343161918, name:"Programme TNT FR",       ico:"📺", k:"var(--c1)", stars:10, forks:2, dl:1488,  ver:"v3.0.16",
+  {repo:"programme-tnt-fr",       id:1343161918, name:"Programme TNT FR",       ico:"📺", k:"var(--c1)", stars:10, forks:2, dl:1488,  ver:"v3.0.16",
    desc:{fr:"Intégration Home Assistant + carte Lovelace pour le programme TV des chaînes TNT françaises.",
          en:"Home Assistant integration + Lovelace card for the French digital TV (TNT) channel schedule."}},
-  {repo:"sidebar-shortcuts", shot:"https://raw.githubusercontent.com/cyclope205/sidebar-shortcuts/HEAD/images/sidebar-shortcuts-edit-annotated.jpg", pos:"center",      id:1439232192, name:"Sidebar Shortcuts",      ico:"🧭", k:"var(--c5)", stars:1,  forks:0, dl:184,  ver:"v1.3.3",
+  {repo:"sidebar-shortcuts",      id:1439232192, name:"Sidebar Shortcuts",      ico:"🧭", k:"var(--c5)", stars:1,  forks:0, dl:184,  ver:"v1.3.3",
    desc:{fr:"Ajoutez des raccourcis vers n'importe quelle page dans le menu latéral de Home Assistant, sans YAML ni redémarrage.",
          en:"Add shortcuts to any page in the Home Assistant sidebar, with no YAML and no restart."}},
-  {repo:"anniversary-celebration", shot:"https://raw.githubusercontent.com/cyclope205/anniversary-celebration/HEAD/docs/screenshots/screenshot-1794518104949-7f50ec1c.png", pos:"center",id:1455782901, name:"Anniversary Celebration",ico:"🎂", k:"var(--c3)", stars:0,  forks:0, dl:48,  ver:"v1.3.0",
+  {repo:"anniversary-celebration",id:1455782901, name:"Anniversary Celebration",ico:"🎂", k:"var(--c3)", stars:0,  forks:0, dl:48,  ver:"v1.3.0",
    desc:{fr:"Anniversaires des vivants et souvenirs des personnes décédées, avec une carte qui se construit automatiquement et des notifications fiables, à condition que Home Assistant soit en ligne.",
          en:"Birthdays of the living and remembrance of loved ones who have passed, with a card that builds itself and reliable notifications, as long as Home Assistant is online."}},
   {repo:"changelog-traduction",   id:1342747213, name:"Changelog Traduction",   ico:"🌍", k:"var(--c2)", stars:4,  forks:1, dl:261, ver:"v2.1.19",
@@ -177,7 +174,7 @@ var I18N = {
     l_int:"intégrations",l_stars:"étoiles GitHub",l_dl:"téléchargements (toutes versions)",l_forks:"forks",
     h2_dl:"Téléchargements par intégration",
     foot:"Un bug ou une idée ? Ouvre une issue sur le dépôt concerné",
-    install:"Installer dans HACS",shotalt:"Capture d'écran de",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
+    install:"Installer dans HACS",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
     asof_live:"Chiffres en direct (GitHub). Téléchargements = toutes les versions publiées.",
@@ -195,7 +192,7 @@ var I18N = {
     l_int:"integrations",l_stars:"GitHub stars",l_dl:"downloads (all versions)",l_forks:"forks",
     h2_dl:"Downloads per integration",
     foot:"A bug or an idea? Open an issue on the relevant repository",
-    install:"Install in HACS",shotalt:"Screenshot of",repo:"View repository →",bug:"Report a bug",rel:"Releases",
+    install:"Install in HACS",repo:"View repository →",bug:"Report a bug",rel:"Releases",
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
     asof_live:"Live figures (GitHub). Downloads = all published releases.",
@@ -229,9 +226,8 @@ function render(){
   grid.innerHTML = ''; chart.innerHTML = '';
   var max = Math.max.apply(null, REPOS.map(function(r){return r.dl})) || 1;
   REPOS.forEach(function(r){
-    var a = document.createElement('article'); a.className = 'card' + (r.shot ? ' has-shot' : ''); a.style.setProperty('--k', r.k);
-    var shot = r.shot ? '<div class="shot"><img src="'+r.shot+'" alt="'+t.shotalt+' '+r.name+'" loading="lazy" decoding="async" style="object-position:center '+(r.pos||'center')+'"></div>' : '';
-    a.innerHTML = shot + '<span class="tag">HACS</span><div class="ico">'+r.ico+'</div><h3>'+r.name+'</h3><p>'+r.desc[lang]+'</p>'
+    var a = document.createElement('article'); a.className = 'card'; a.style.setProperty('--k', r.k);
+    a.innerHTML = '<span class="tag">HACS</span><div class="ico">'+r.ico+'</div><h3>'+r.name+'</h3><p>'+r.desc[lang]+'</p>'
       + '<div class="meta"><span>⭐ '+r.stars+'</span><span>⬇ '+r.dl+'</span><span>'+r.ver+'</span></div>'
       + '<div class="links"><a class="hacs" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&repository='+r.repo+'">'+t.install+'</a>'
       + '<a href="https://github.com/cyclope205/'+r.repo+'">'+t.repo+'</a>'
