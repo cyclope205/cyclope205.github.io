@@ -308,7 +308,7 @@ function cardHtml(r){
     + '<div class="actions"><a class="btn primary" href="#/p/'+r.repo+'">'+T.details+'</a>'
     + '<a class="btn" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>'
     + (r.shot ? '<button type="button" class="btn preview" data-repo="'+r.repo+'">'+T.preview+'</button>' : '')
-    + '<a class="link" href="https://github.com/cyclope205/'+r.repo+'">'+T.repo+'</a>'
+    + '<a class="btn" target="_blank" rel="noopener" href="https://github.com/cyclope205/'+r.repo+'">'+T.repo+'</a>'
     + '<button type="button" class="btn share" data-repo="'+r.repo+'">'+T.share+'</button>'
     + '</div></article>';
 }
