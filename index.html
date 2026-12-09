@@ -251,7 +251,7 @@ var I18N = {
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
     asof_live:"Chiffres en direct (GitHub). Téléchargements = toutes les versions publiées.",
-    locale:"fr-FR",details:"Détails",preview:"🖼 Aperçu",close:"Fermer",shotalt:"Capture d'écran de ",back:"← Toutes les intégrations",latest:"Dernière version",published:"publiée le ",h_hist:"Historique des versions",histNote:"Les 3 dernières versions (relevé du 9 décembre 2026). Notes complètes sur GitHub.",h_health:"Santé du dépôt",healthNote:"Derniers workflows relevés le 9 décembre 2026 ; ce n'est pas un état en temps réel.",ok:"réussi",ko:"échec",na:"inconnu",lastAct:"Dernière activité : ",h_links:"Liens",h_stat:"Chiffres",docs:"Documentation",readme:"README",issues:"Signaler un bug",rels:"Toutes les versions",stars:"étoiles",forks:"forks",dl:"téléchargements",nf:"Intégration introuvable."},
+    locale:"fr-FR",details:"Détails",bmc:"Buy Me a Coffee",paypal:"Don PayPal",preview:"🖼 Aperçu",close:"Fermer",shotalt:"Capture d'écran de ",back:"← Toutes les intégrations",latest:"Dernière version",published:"publiée le ",h_hist:"Historique des versions",histNote:function(d,l){return "Les 3 dernières versions (relevé du "+d+(l?", actualisé chaque jour":"")+"). Notes complètes sur GitHub."},h_health:"Santé du dépôt",healthNote:function(d,l){return "Derniers workflows terminés (relevé du "+d+(l?", actualisé chaque jour":"")+") ; ce n'est pas un état en temps réel."},ok:"réussi",ko:"échec",na:"inconnu",lastAct:"Dernière activité : ",h_links:"Liens",h_stat:"Chiffres",docs:"Documentation",readme:"README",issues:"Signaler un bug",rels:"Toutes les versions",stars:"étoiles",forks:"forks",dl:"téléchargements",nf:"Intégration introuvable."},
   en:{skip:"Skip to content",nav_label:"Main navigation",nav_int:"Integrations",nav_upd:"Updates",nav_stats:"Statistics",
     h1:"Home Assistant integrations, easy to install",
     lead:"Six open-source integrations available in the official HACS library: cooking, pellet heating, TV, interface, memories and updates.",
@@ -269,7 +269,7 @@ var I18N = {
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
     asof_live:"Live figures (GitHub). Downloads = all published releases.",
-    locale:"en-GB",details:"Details",preview:"🖼 Preview",close:"Close",shotalt:"Screenshot of ",back:"← All integrations",latest:"Latest version",published:"published on ",h_hist:"Version history",histNote:"The 3 latest versions (read on 9 December 2026). Full notes on GitHub.",h_health:"Repository health",healthNote:"Latest workflows read on 9 December 2026; not a live status.",ok:"passed",ko:"failed",na:"unknown",lastAct:"Last activity: ",h_links:"Links",h_stat:"Figures",docs:"Documentation",readme:"README",issues:"Report a bug",rels:"All releases",stars:"stars",forks:"forks",dl:"downloads",nf:"Integration not found."}
+    locale:"en-GB",details:"Details",bmc:"Buy Me a Coffee",paypal:"PayPal donation",preview:"🖼 Preview",close:"Close",shotalt:"Screenshot of ",back:"← All integrations",latest:"Latest version",published:"published on ",h_hist:"Version history",histNote:function(d,l){return "The 3 latest versions (read on "+d+(l?", refreshed daily":"")+"). Full notes on GitHub."},h_health:"Repository health",healthNote:function(d,l){return "Latest completed workflows (read on "+d+(l?", refreshed daily":"")+"); not a live status."},ok:"passed",ko:"failed",na:"unknown",lastAct:"Last activity: ",h_links:"Links",h_stat:"Figures",docs:"Documentation",readme:"README",issues:"Report a bug",rels:"All releases",stars:"stars",forks:"forks",dl:"downloads",nf:"Integration not found."}
 };
 var lang = 'fr';
 try { var sv = localStorage.getItem('lang'); if (sv==='fr'||sv==='en') lang = sv; else if (!/^fr/i.test(navigator.language||'fr')) lang = 'en'; } catch(e){}
@@ -367,17 +367,17 @@ function find(repo){ return REPOS.filter(function(r){return r.repo===repo})[0]; 
 function route(){ var m = /^#\/p\/([a-z0-9-]+)$/.exec(location.hash); return m ? m[1] : null; }
 function pill(c){ var T = t(); return c==='success' ? '<span class="pill ok">✓ '+T.ok+'</span>' : (c==='failure'||c==='cancelled'||c==='timed_out') ? '<span class="pill ko">✗ '+T.ko+'</span>' : '<span class="pill na">'+T.na+'</span>'; }
 function detailHtml(r){
-  var T = t(), base = 'https://github.com/cyclope205/'+r.repo, d = r.date || r.rel[0][1];
+  var T = t(), base = 'https://github.com/cyclope205/'+r.repo, d = r.date || r.rel[0][1], dd = (r.live && asofState.d) ? asofState.d : CHECKED;
   return '<section class="detail" style="--k:'+r.k+'"><a class="back" href="#/">'+T.back+'</a>'
    + '<div class="dhead"><div class="ico" aria-hidden="true">'+r.ico+'</div><div><h1>'+esc(r.name)+'</h1><span class="tag">'+T['c_'+r.cat]+' · '+T.latest+' '+esc(r.ver)+' '+T.published+fmtDate(d)+'</span></div></div>'
    + '<p class="lead" style="margin-top:16px">'+esc(r.desc[lang])+'</p>'
    + '<div class="cta"><a class="btn primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a><a class="btn" href="'+base+'">'+T.repo+'</a>'
    + (r.shot ? '<button type="button" class="btn preview" data-repo="'+r.repo+'">'+T.preview+'</button>' : '')
    + '<button type="button" class="btn share" data-repo="'+r.repo+'">'+T.share+'</button></div>'
-   + '<div class="two"><div class="panel"><h3>'+T.h_hist+'</h3><ul class="list">'+r.rel.map(function(x){return '<li><span><strong>'+esc(x[0])+'</strong> · '+fmtDate(x[1])+'</span><a href="'+base+'/releases/tag/'+encodeURIComponent(x[0])+'">'+T.notes+' ↗</a></li>'}).join('')+'</ul><p class="note">'+T.histNote+'</p></div>'
-   + '<div class="panel"><h3>'+T.h_health+'</h3><ul class="list">'+r.ci.map(function(c){return '<li><span>'+esc(c[0])+' · '+fmtDate(c[2])+'</span>'+pill(c[1])+'</li>'}).join('')+'</ul><p class="note">'+T.lastAct+fmtDate(r.pushed)+'. '+T.healthNote+'</p></div></div>'
+   + '<div class="two"><div class="panel"><h3>'+T.h_hist+'</h3><ul class="list">'+r.rel.map(function(x){return '<li><span><strong>'+esc(x[0])+'</strong> · '+fmtDate(x[1])+'</span><a href="'+base+'/releases/tag/'+encodeURIComponent(x[0])+'">'+T.notes+' ↗</a></li>'}).join('')+'</ul><p class="note">'+T.histNote(fmtDate(dd),r.live)+'</p></div>'
+   + '<div class="panel"><h3>'+T.h_health+'</h3><ul class="list">'+r.ci.map(function(c){return '<li><span>'+esc(c[0])+' · '+fmtDate(c[2])+'</span>'+pill(c[1])+'</li>'}).join('')+'</ul><p class="note">'+T.lastAct+fmtDate(r.pushed)+'. '+T.healthNote(fmtDate(dd),r.live)+'</p></div></div>'
    + '<div class="two"><div class="panel"><h3>'+T.h_stat+'</h3><ul class="list"><li><span>⭐ '+T.stars+'</span><strong>'+r.stars+'</strong></li><li><span>⑂ '+T.forks+'</span><strong>'+r.forks+'</strong></li><li><span>⬇ '+T.dl+'</span><strong>'+r.dl+'</strong></li></ul></div>'
-   + '<div class="panel"><h3>'+T.h_links+'</h3><ul class="list"><li><a href="'+(r.docs ? base+'/tree/main/docs' : base+'#readme')+'">'+(r.docs ? T.docs : T.readme)+' ↗</a></li><li><a href="'+base+'/issues">'+T.issues+' ↗</a></li><li><a href="'+base+'/releases">'+T.rels+' ↗</a></li></ul></div></div></section>';
+   + '<div class="panel"><h3>'+T.h_links+'</h3><ul class="list"><li><a href="https://bmc-eight-red.vercel.app/api/donate?repo='+r.repo+'">☕ '+T.bmc+' ↗</a></li><li><a href="https://bmc-eight-red.vercel.app/api/paypal?repo='+r.repo+'&amp;amount=5">💳 '+T.paypal+' ↗</a></li><li><a href="'+base+'/issues">'+T.issues+' ↗</a></li><li><a href="'+base+'/releases">'+T.rels+' ↗</a></li></ul></div></div></section>';
 }
 function renderRoute(){
   var id = route(), r = id && find(id), home = document.getElementById('home'), det = document.getElementById('detail'), T = t();
@@ -439,7 +439,7 @@ fetch('data.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Erro
   var ok = false;
   REPOS.forEach(function(r){
     var x = d.repos && d.repos[r.repo];
-    if (x){ r.stars = x.stars; r.forks = x.forks; r.dl = x.dl; if (x.ver) r.ver = x.ver; if (x.date) r.date = x.date; ok = true; }
+    if (x){ r.stars = x.stars; r.forks = x.forks; r.dl = x.dl; if (x.ver) r.ver = x.ver; if (x.date) r.date = x.date; if (x.pushed) r.pushed = x.pushed; if (x.rel && x.rel.length && x.ci && x.ci.length){ r.rel = x.rel; r.ci = x.ci; r.live = true; } ok = true; }
   });
   if (!ok) throw new Error('empty');
   asofState = {k:'data', d:d.updated}; render(); setAsof();
