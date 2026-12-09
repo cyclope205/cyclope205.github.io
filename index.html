@@ -22,14 +22,14 @@
 :root{
   --bg:#0a0e1f;--bg2:#101734;--text:#eef1ff;--muted:#a3adcf;--faint:#7d88ad;
   --glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);
-  --shadow:0 10px 30px rgba(0,0,0,.28);--accent:#7aa2ff;--ok:#3ddc97;--onaccent:#0a0e1f;
+  --shadow:0 10px 30px rgba(0,0,0,.28);--accent:#7aa2ff;--ok:#3ddc97;--bad:#ff6b6b;--onaccent:#0a0e1f;
   --k1:#e0559a;--k2:#8a6cf0;--k3:#1fb5d6;--k4:#e8a41f;--k5:#f0713d;--k6:#2fbf86;
   --r:18px;color-scheme:dark;
 }
 html[data-theme="light"]{
   --bg:#f3f6ff;--bg2:#e3e9fb;--text:#0e1430;--muted:#4b5679;--faint:#66719a;
   --glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.92);--line:rgba(14,20,48,.12);--line2:rgba(14,20,48,.24);
-  --shadow:0 10px 28px rgba(40,56,110,.12);--accent:#3f5fd0;--ok:#0d8a5c;--onaccent:#fff;
+  --shadow:0 10px 28px rgba(40,56,110,.12);--accent:#3f5fd0;--ok:#0d8a5c;--bad:#c0392b;--onaccent:#fff;
   --k1:#be185d;--k2:#6d28d9;--k3:#0e7490;--k4:#b45309;--k5:#c2410c;--k6:#047857;color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -111,6 +111,29 @@ h2{font-size:1.5rem;margin:56px 0 16px;letter-spacing:-.01em}
 .track{height:12px;border-radius:999px;background:var(--glass2);overflow:hidden}
 .bar{height:100%;border-radius:999px;background:var(--k)}
 .row b{text-align:right}
+.detail{padding:34px 0 10px}
+.back{display:inline-flex;gap:6px;color:var(--muted);text-decoration:none;font-size:.92rem;margin-bottom:14px}
+.back:hover{color:var(--text)}
+.dhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.dhead .ico{width:64px;height:64px;font-size:2rem;border-radius:18px}
+.dhead h1{font-size:clamp(1.8rem,4.4vw,2.6rem);margin:0}
+.panel{padding:20px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);margin-top:16px}
+.panel h3{margin:0 0 12px;font-size:1.05rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);font-size:.92rem}
+.list a{text-decoration:none}
+.list a:hover{text-decoration:underline}
+.pill{font-size:.78rem;font-weight:800;padding:2px 10px;border-radius:999px}
+.pill.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.pill.ko{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.pill.na{color:var(--muted);background:var(--glass)}
+dialog{padding:0;border:1px solid var(--line2);border-radius:var(--r);background:var(--bg2);color:var(--text);max-width:94vw;max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(5,8,20,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.dlgbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+.dlgbody{padding:16px;display:grid;place-items:center}
+.dlgbody img{display:block;max-width:100%;max-height:calc(92vh - 110px);width:auto;height:auto;border-radius:12px;border:1px solid var(--line)}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
 footer{margin:70px 0 40px;color:var(--faint);font-size:.88rem;text-align:center}
 footer a{color:var(--accent)}
 @media (max-width:720px){.row{grid-template-columns:112px 1fr 48px}.hero{padding-top:44px}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}
@@ -125,7 +148,7 @@ footer a{color:var(--accent)}
   <span class="seg" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
   <button type="button" class="iconbtn" id="theme"></button>
 </div></header>
-<main id="main"><div class="wrap" id="top">
+<main id="main"><div class="wrap" id="top"><div id="home">
 
   <section class="hero">
     <span class="eyebrow">Home Assistant · HACS</span>
@@ -169,8 +192,10 @@ footer a{color:var(--accent)}
     <div class="chart"><h3 data-i18n="h2_dl">Téléchargements par intégration</h3><div id="chart"></div></div>
     <p class="note" id="asof"></p>
   </section>
-</div></main>
+</div><div id="detail" hidden></div></div></main>
 <footer><div class="wrap"><span data-i18n="foot">Un bug ou une idée ? Ouvre une issue sur le dépôt concerné.</span> · <a href="https://github.com/cyclope205">github.com/cyclope205</a></div></footer>
+
+<dialog id="shotdlg" aria-labelledby="shottitle"><div class="dlgbar"><strong id="shottitle"></strong><button type="button" class="iconbtn" id="shotclose">✕</button></div><div class="dlgbody"><img id="shotimg" alt=""></div></dialog>
 
 <script>
 // Données de secours (relevées le 9 déc. 2026). La page les remplace par data.json, puis par l'API GitHub en direct.
@@ -195,6 +220,19 @@ var REPOS = [
          en:"Add shortcuts to any page in the Home Assistant sidebar, with no YAML and no restart."}}
 ];
 
+var CHECKED = '2026-12-09';
+var SHOTS = {"programme-tnt-fr":"tnt-programme.webp","suivi-stock-pellet":"suivi-pellet.webp","changelog-traduction":"changelog-traduction.webp","sidebar-shortcuts":"sidebar-shortcuts.webp","recettes-express":"recettes-express.webp","anniversary-celebration":"anniversary-celebration.webp"};
+// Relevé du 9 déc. 2026 : 3 dernières versions et derniers workflows (affichés avec leur date, pas en temps réel).
+var EXTRA = {
+ "anniversary-celebration":{docs:true,pushed:"2026-12-08",rel:[["v1.3.0","2026-12-07"],["v1.2.16","2026-12-03"],["v1.2.15","2026-12-01"]],ci:[["Tests","success","2026-12-08"],["Lint","success","2026-12-08"],["Validate","success","2026-12-08"]]},
+ "changelog-traduction":{docs:true,pushed:"2026-11-30",rel:[["v2.1.19","2026-10-28"],["v2.1.18","2026-10-28"],["v2.1.17","2026-10-26"]],ci:[["Validate","success","2026-12-09"],["Validate with hassfest","success","2026-12-09"],["Validate","success","2026-12-08"]]},
+ "programme-tnt-fr":{docs:true,pushed:"2026-12-08",rel:[["v3.0.16","2026-12-07"],["v3.0.15","2026-12-07"],["v3.0.14","2026-11-09"]],ci:[["Validate","success","2026-12-09"],["Hassfest","success","2026-12-09"],["Tests","success","2026-12-08"]]},
+ "recettes-express":{docs:true,pushed:"2026-12-08",rel:[["v1.12.24","2026-12-07"],["v1.12.23","2026-12-06"],["v1.12.22","2026-11-24"]],ci:[["Validate","success","2026-12-09"],["Lint","success","2026-12-08"],["Tests","success","2026-12-08"]]},
+ "suivi-stock-pellet":{docs:true,pushed:"2026-12-08",rel:[["v1.13.24","2026-12-07"],["v1.13.23","2026-12-07"],["v1.13.22","2026-12-07"]],ci:[["Validate","success","2026-12-09"],["Tests","success","2026-12-08"],["Validate","success","2026-12-08"]]},
+ "sidebar-shortcuts":{docs:false,pushed:"2026-12-08",rel:[["v1.3.3","2026-12-08"],["v1.3.2","2026-12-07"],["v1.3.1","2026-12-06"]],ci:[["Validate","success","2026-12-09"],["Release zip","success","2026-12-08"],["Validate","success","2026-12-08"]]}
+};
+REPOS.forEach(function(r){ var e = EXTRA[r.repo]; for (var k in e) r[k] = e[k]; if (SHOTS[r.repo]) r.shot = SHOTS[r.repo]; });
+
 var I18N = {
   fr:{skip:"Aller au contenu",nav_label:"Navigation principale",nav_int:"Intégrations",nav_upd:"Mises à jour",nav_stats:"Statistiques",
     h1:"Des intégrations Home Assistant, simples à installer",
@@ -213,7 +251,7 @@ var I18N = {
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
     asof_live:"Chiffres en direct (GitHub). Téléchargements = toutes les versions publiées.",
-    locale:"fr-FR"},
+    locale:"fr-FR",details:"Détails",preview:"🖼 Aperçu",close:"Fermer",shotalt:"Capture d'écran de ",back:"← Toutes les intégrations",latest:"Dernière version",published:"publiée le ",h_hist:"Historique des versions",histNote:"Les 3 dernières versions (relevé du 9 décembre 2026). Notes complètes sur GitHub.",h_health:"Santé du dépôt",healthNote:"Derniers workflows relevés le 9 décembre 2026 ; ce n'est pas un état en temps réel.",ok:"réussi",ko:"échec",na:"inconnu",lastAct:"Dernière activité : ",h_links:"Liens",h_stat:"Chiffres",docs:"Documentation",readme:"README",issues:"Signaler un bug",rels:"Toutes les versions",stars:"étoiles",forks:"forks",dl:"téléchargements",nf:"Intégration introuvable."},
   en:{skip:"Skip to content",nav_label:"Main navigation",nav_int:"Integrations",nav_upd:"Updates",nav_stats:"Statistics",
     h1:"Home Assistant integrations, easy to install",
     lead:"Six open-source integrations available in the official HACS library: cooking, pellet heating, TV, interface, memories and updates.",
@@ -231,7 +269,7 @@ var I18N = {
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
     asof_live:"Live figures (GitHub). Downloads = all published releases.",
-    locale:"en-GB"}
+    locale:"en-GB",details:"Details",preview:"🖼 Preview",close:"Close",shotalt:"Screenshot of ",back:"← All integrations",latest:"Latest version",published:"published on ",h_hist:"Version history",histNote:"The 3 latest versions (read on 9 December 2026). Full notes on GitHub.",h_health:"Repository health",healthNote:"Latest workflows read on 9 December 2026; not a live status.",ok:"passed",ko:"failed",na:"unknown",lastAct:"Last activity: ",h_links:"Links",h_stat:"Figures",docs:"Documentation",readme:"README",issues:"Report a bug",rels:"All releases",stars:"stars",forks:"forks",dl:"downloads",nf:"Integration not found."}
 };
 var lang = 'fr';
 try { var sv = localStorage.getItem('lang'); if (sv==='fr'||sv==='en') lang = sv; else if (!/^fr/i.test(navigator.language||'fr')) lang = 'en'; } catch(e){}
@@ -270,11 +308,12 @@ function cardHtml(r){
   return '<article class="card" style="--k:'+r.k+'"><div class="top"><div class="ico" aria-hidden="true">'+r.ico+'</div><div><h3>'+esc(r.name)+'</h3><span class="tag">'+T['c_'+r.cat]+'</span></div></div>'
     + '<p>'+esc(r.desc[lang])+'</p>'
     + '<div class="meta"><span class="ver">'+esc(r.ver)+'</span><span>⭐ '+r.stars+'</span><span>⬇ '+r.dl+'</span></div>'
-    + '<div class="actions"><a class="btn primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>'
+    + '<div class="actions"><a class="btn primary" href="#/p/'+r.repo+'">'+T.details+'</a>'
+    + '<a class="btn" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>'
+    + (r.shot ? '<button type="button" class="btn preview" data-repo="'+r.repo+'">'+T.preview+'</button>' : '')
     + '<a class="link" href="https://github.com/cyclope205/'+r.repo+'">'+T.repo+'</a>'
-    + '<a class="link" href="https://github.com/cyclope205/'+r.repo+'/issues">'+T.bug+'</a>'
-    + '<a class="link" href="https://github.com/cyclope205/'+r.repo+'/releases">'+T.rel+'</a>'
-    + '<button type="button" class="btn share" data-repo="'+r.repo+'">'+T.share+'</button></div></article>';
+    + '<button type="button" class="btn share" data-repo="'+r.repo+'">'+T.share+'</button>'
+    + '</div></article>';
 }
 function filter(){
   var T = t(), nq = norm(q.trim());
@@ -286,7 +325,7 @@ function filter(){
 }
 function render(){
   var T = t();
-  filter();
+  filter(); renderRoute();
   var sum = function(k){ return REPOS.reduce(function(a,r){return a + r[k]}, 0); };
   document.getElementById('s-int').textContent = REPOS.length;
   document.getElementById('s-stars').textContent = sum('stars');
@@ -324,7 +363,47 @@ document.querySelectorAll('.chip').forEach(function(b){
     filter();
   });
 });
-grid.addEventListener('click', function(ev){
+function find(repo){ return REPOS.filter(function(r){return r.repo===repo})[0]; }
+function route(){ var m = /^#\/p\/([a-z0-9-]+)$/.exec(location.hash); return m ? m[1] : null; }
+function pill(c){ var T = t(); return c==='success' ? '<span class="pill ok">✓ '+T.ok+'</span>' : (c==='failure'||c==='cancelled'||c==='timed_out') ? '<span class="pill ko">✗ '+T.ko+'</span>' : '<span class="pill na">'+T.na+'</span>'; }
+function detailHtml(r){
+  var T = t(), base = 'https://github.com/cyclope205/'+r.repo, d = r.date || r.rel[0][1];
+  return '<section class="detail" style="--k:'+r.k+'"><a class="back" href="#/">'+T.back+'</a>'
+   + '<div class="dhead"><div class="ico" aria-hidden="true">'+r.ico+'</div><div><h1>'+esc(r.name)+'</h1><span class="tag">'+T['c_'+r.cat]+' · '+T.latest+' '+esc(r.ver)+' '+T.published+fmtDate(d)+'</span></div></div>'
+   + '<p class="lead" style="margin-top:16px">'+esc(r.desc[lang])+'</p>'
+   + '<div class="cta"><a class="btn primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a><a class="btn" href="'+base+'">'+T.repo+'</a>'
+   + (r.shot ? '<button type="button" class="btn preview" data-repo="'+r.repo+'">'+T.preview+'</button>' : '')
+   + '<button type="button" class="btn share" data-repo="'+r.repo+'">'+T.share+'</button></div>'
+   + '<div class="two"><div class="panel"><h3>'+T.h_hist+'</h3><ul class="list">'+r.rel.map(function(x){return '<li><span><strong>'+esc(x[0])+'</strong> · '+fmtDate(x[1])+'</span><a href="'+base+'/releases/tag/'+encodeURIComponent(x[0])+'">'+T.notes+' ↗</a></li>'}).join('')+'</ul><p class="note">'+T.histNote+'</p></div>'
+   + '<div class="panel"><h3>'+T.h_health+'</h3><ul class="list">'+r.ci.map(function(c){return '<li><span>'+esc(c[0])+' · '+fmtDate(c[2])+'</span>'+pill(c[1])+'</li>'}).join('')+'</ul><p class="note">'+T.lastAct+fmtDate(r.pushed)+'. '+T.healthNote+'</p></div></div>'
+   + '<div class="two"><div class="panel"><h3>'+T.h_stat+'</h3><ul class="list"><li><span>⭐ '+T.stars+'</span><strong>'+r.stars+'</strong></li><li><span>⑂ '+T.forks+'</span><strong>'+r.forks+'</strong></li><li><span>⬇ '+T.dl+'</span><strong>'+r.dl+'</strong></li></ul></div>'
+   + '<div class="panel"><h3>'+T.h_links+'</h3><ul class="list"><li><a href="'+(r.docs ? base+'/tree/main/docs' : base+'#readme')+'">'+(r.docs ? T.docs : T.readme)+' ↗</a></li><li><a href="'+base+'/issues">'+T.issues+' ↗</a></li><li><a href="'+base+'/releases">'+T.rels+' ↗</a></li></ul></div></div></section>';
+}
+function renderRoute(){
+  var id = route(), r = id && find(id), home = document.getElementById('home'), det = document.getElementById('detail'), T = t();
+  if (id) { home.hidden = true; det.hidden = false; det.innerHTML = r ? detailHtml(r) : '<div class="detail"><a class="back" href="#/">'+T.back+'</a><div class="empty">'+T.nf+'</div></div>'; }
+  else { home.hidden = false; det.hidden = true; det.innerHTML = ''; }
+  document.title = (r ? r.name+' – ' : '') + 'cyclope205 – Intégrations Home Assistant';
+}
+var dlg = document.getElementById('shotdlg');
+function openShot(repo){
+  var r = find(repo); if (!r || !r.shot) return;
+  document.getElementById('shottitle').textContent = r.name;
+  var im = document.getElementById('shotimg'); im.src = r.shot; im.alt = t().shotalt + r.name;
+  document.getElementById('shotclose').setAttribute('aria-label', t().close);
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+}
+document.getElementById('shotclose').addEventListener('click', function(){ dlg.close(); });
+dlg.addEventListener('click', function(ev){ if (ev.target === dlg) dlg.close(); });
+window.addEventListener('hashchange', function(){
+  renderRoute();
+  var h = location.hash;
+  if (route() || !h || h === '#/') window.scrollTo(0,0);
+  else { var el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView(); }
+});
+document.addEventListener('click', function(ev){
+  var pv = ev.target.closest ? ev.target.closest('.preview') : null;
+  if (pv) { openShot(pv.dataset.repo); return; }
   var btn = ev.target.closest ? ev.target.closest('.share') : null;
   if (!btn) return;
   var T = t(), url = 'https://github.com/cyclope205/'+btn.dataset.repo;
