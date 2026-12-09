@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,120 +20,138 @@
 <meta name="description" content="Mes intégrations Home Assistant disponibles dans la bibliothèque officielle HACS : recettes, granulés, TNT, raccourcis, anniversaires, traduction des changelogs.">
 <style>
 :root{
-  --bg:#080b1a;--bg2:#10163a;--card:rgba(255,255,255,.07);--border:rgba(255,255,255,.14);
-  --text:#f4f6ff;--muted:#aab4d6;--soft:rgba(255,255,255,.08);--onk:#06081a;color-scheme:dark;
-  --c1:#00e0ff;--c2:#8b5cf6;--c3:#ff3d9a;--c4:#ffb020;--c5:#22e58b;--c6:#ff6b3d;
+  --bg:#0a0e1f;--bg2:#101734;--text:#eef1ff;--muted:#a3adcf;--faint:#7d88ad;
+  --glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);
+  --shadow:0 10px 30px rgba(0,0,0,.28);--accent:#7aa2ff;--ok:#3ddc97;--onaccent:#0a0e1f;
+  --k1:#e0559a;--k2:#8a6cf0;--k3:#1fb5d6;--k4:#e8a41f;--k5:#f0713d;--k6:#2fbf86;
+  --r:18px;color-scheme:dark;
 }
-html[data-theme="light"]{--bg:#f5f8ff;--bg2:#e4eaff;--card:rgba(255,255,255,.78);--border:rgba(16,22,58,.14);--text:#0f1533;--muted:#4a5578;--soft:rgba(16,22,58,.08);--onk:#fff;--c1:#0e7490;--c2:#6d28d9;--c3:#be185d;--c4:#b45309;--c5:#047857;--c6:#c2410c;color-scheme:light}
+html[data-theme="light"]{
+  --bg:#f3f6ff;--bg2:#e3e9fb;--text:#0e1430;--muted:#4b5679;--faint:#66719a;
+  --glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.92);--line:rgba(14,20,48,.12);--line2:rgba(14,20,48,.24);
+  --shadow:0 10px 28px rgba(40,56,110,.12);--accent:#3f5fd0;--ok:#0d8a5c;--onaccent:#fff;
+  --k1:#be185d;--k2:#6d28d9;--k3:#0e7490;--k4:#b45309;--k5:#c2410c;--k6:#047857;color-scheme:light;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;
-  background:radial-gradient(900px 500px at 8% -5%,rgba(0,224,255,.28),transparent 60%),
-             radial-gradient(800px 500px at 100% 5%,rgba(255,61,154,.25),transparent 60%),
-             radial-gradient(900px 600px at 50% 110%,rgba(139,92,246,.30),transparent 60%),
-             linear-gradient(180deg,var(--bg),var(--bg2))}
-html[data-theme="light"] body{background:radial-gradient(900px 500px at 8% -5%,rgba(0,224,255,.20),transparent 60%),radial-gradient(800px 500px at 100% 5%,rgba(255,61,154,.14),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(139,92,246,.16),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
-.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
-nav strong{letter-spacing:.4px}
-nav{flex-wrap:wrap;gap:10px 18px}
-nav div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
-.lang{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;padding:3px 11px;font-size:.8rem;font-weight:800;color:var(--muted)}
-.lang button[aria-pressed="true"]{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff}
-.theme{all:unset;cursor:pointer;width:30px;height:30px;display:inline-grid;place-items:center;border:1px solid var(--border);border-radius:999px;font-size:.95rem;box-sizing:border-box}
-.theme:hover{border-color:var(--c1)}
-.theme:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
-.lang button:focus-visible{outline:2px solid var(--c1);outline-offset:-2px}
-nav a:hover{color:var(--text)}
-.hero{padding:60px 0 24px;text-align:center}
-.badge{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--c5);font-size:.85rem;font-weight:700}
-h1{font-size:clamp(2.3rem,6.5vw,4rem);line-height:1.08;margin:18px 0 14px;
-  background:linear-gradient(90deg,var(--c1),var(--c2) 45%,var(--c3) 75%,var(--c4));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:1.1rem}
-
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:44px 0 6px}
-.stat{padding:18px 16px;border-radius:16px;text-align:center;border:1px solid var(--border);background:var(--card);position:relative;overflow:hidden}
-.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--k)}
-.stat b{display:block;font-size:2.1rem;line-height:1.15;color:var(--k)}
-.stat span{color:var(--muted);font-size:.85rem}
-.asof{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.8rem}
-
-h2{font-size:1.65rem;margin:58px 0 20px}
-.chart{padding:22px;border-radius:18px;border:1px solid var(--border);background:var(--card)}
-.row{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;margin:10px 0;font-size:.92rem}
-.row .name{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track{height:14px;border-radius:999px;background:var(--soft);overflow:hidden}
-.bar{height:100%;width:0;border-radius:999px;background:var(--k);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.row b{text-align:right}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
-.card{position:relative;padding:22px;border:1px solid var(--border);background:var(--card);border-radius:18px;
-  display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--k)}
-.shot{display:block;margin:-22px -22px 6px;height:230px;overflow:hidden;background:#0b0f26;border-bottom:1px solid var(--border)}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.card.has-shot .tag{background:rgba(8,11,26,.82)}
-.card:hover{transform:translateY(-5px);border-color:var(--k);box-shadow:0 14px 34px -14px var(--k)}
-.ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.7rem;
-  background:color-mix(in srgb,var(--k) 22%,transparent)}
-.tag{position:absolute;top:18px;right:18px;font-size:.7rem;padding:3px 10px;border-radius:999px;
-  background:color-mix(in srgb,var(--k) 20%,transparent);color:var(--k);font-weight:800}
-.card h3{margin:4px 0 0;font-size:1.18rem}
-.card p{margin:0;color:var(--muted);flex:1;font-size:.96rem}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
-.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--text)}
-.card a{color:var(--k);font-weight:800;text-decoration:none}
-.card a:hover{text-decoration:underline}
-
-.links{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
-.card a.hacs{padding:8px 16px;border-radius:10px;background:var(--k);color:var(--onk);font-weight:900}
-.card a.hacs:hover{text-decoration:none;filter:brightness(1.1)}
-.links a.sec{color:var(--muted);font-weight:600}
-.share{font:inherit;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s}
-.share:hover{border-color:var(--k);color:var(--text)}
-.share.ok{border-color:var(--k);color:var(--k)}
+  background:radial-gradient(900px 520px at 10% -8%,rgba(98,140,255,.22),transparent 60%),radial-gradient(800px 520px at 100% 0%,rgba(150,110,255,.16),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed}
+html[data-theme="light"] body{background:radial-gradient(900px 520px at 10% -8%,rgba(98,140,255,.18),transparent 60%),radial-gradient(800px 520px at 100% 0%,rgba(150,110,255,.12),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed}
+a{color:inherit}
+.skip{position:absolute;left:12px;top:-60px;background:var(--accent);color:var(--onaccent);padding:8px 14px;border-radius:10px;z-index:100;font-weight:700;text-decoration:none}
+.skip:focus{top:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-weight:800;letter-spacing:.2px;text-decoration:none;margin-right:auto}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{padding:6px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.93rem}
+.nav nav a:hover{background:var(--glass2);color:var(--text)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--glass)}
+.seg button,.iconbtn{all:unset;cursor:pointer;font-size:.8rem;font-weight:800;padding:5px 11px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--onaccent)}
+.iconbtn{width:32px;height:32px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:.95rem;padding:0;box-sizing:border-box}
+.iconbtn:hover,.seg button:hover{color:var(--text)}
+.hero{padding:70px 0 34px;max-width:760px}
+.eyebrow{display:inline-block;font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,5.4vw,3.5rem);line-height:1.08;margin:10px 0 16px;letter-spacing:-.02em}
+.lead{font-size:1.1rem;color:var(--muted);margin:0 0 26px;max-width:620px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;text-decoration:none;border:1px solid var(--line2);background:var(--glass);color:var(--text);cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{background:var(--glass2)}
+.btn.primary{background:var(--accent);color:var(--onaccent);border-color:transparent}
+.btn.primary:hover{filter:brightness(1.08)}
+h2{font-size:1.5rem;margin:56px 0 16px;letter-spacing:-.01em}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search{flex:1 1 240px;position:relative}
+.search input{width:100%;font:inherit;color:var(--text);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 38px}
+.search input::placeholder{color:var(--faint)}
+.search::before{content:"🔎";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.7}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--onaccent);border-color:transparent}
+.count{color:var(--faint);font-size:.85rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .2s,border-color .2s}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;border-radius:var(--r) var(--r) 0 0;background:var(--k)}
+.card:hover{transform:translateY(-3px);border-color:var(--line2)}
+.card .top{display:flex;align-items:center;gap:12px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--k) 20%,transparent)}
+.card h3{margin:0;font-size:1.12rem;line-height:1.25}
+.tag{font-size:.74rem;color:var(--muted);font-weight:600}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--glass2);border:1px solid var(--line)}
+.meta .ver{color:var(--k);font-weight:700}
+.actions{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center}
+.actions .btn{padding:8px 14px;font-size:.9rem;border-radius:10px}
+.actions a.link{color:var(--muted);font-size:.9rem;text-decoration:none;padding:6px 4px}
+.actions a.link:hover{color:var(--text);text-decoration:underline}
+.share.ok{border-color:var(--ok);color:var(--ok)}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--r)}
+.note{color:var(--faint);font-size:.82rem;margin:10px 0 0}
+.prereq{margin:18px 0 0;padding:14px 18px;border-radius:14px;border:1px dashed var(--line2);color:var(--muted)}
+.prereq strong{color:var(--text)}
 .upd{display:grid;gap:10px}
-.upd a{display:grid;grid-template-columns:46px 1fr auto;gap:6px 14px;align-items:center;padding:14px 18px;border:1px solid var(--border);background:var(--card);border-radius:14px;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+.upd a{display:grid;grid-template-columns:46px 1fr auto;gap:6px 14px;align-items:center;padding:14px 18px;border:1px solid var(--line);background:var(--glass);border-radius:14px;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
 .upd a:hover{border-color:var(--k);transform:translateX(3px)}
-.u-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--k) 22%,transparent)}
 .u-name{font-weight:800}
 .u-meta{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
 .u-ver{font-size:.82rem;font-weight:800;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--k) 20%,transparent);color:var(--k)}
-.prereq{margin:18px 0 0;padding:14px 18px;border-radius:14px;border:1px dashed var(--border);color:var(--muted)}
-.prereq strong{color:var(--text)}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;padding:0;list-style:none}
-.steps li{counter-increment:s;padding:20px;border:1px solid var(--border);background:var(--card);border-radius:16px;color:var(--muted)}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;margin-bottom:10px;
-  border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c3));color:#fff;font-weight:900}
-.steps strong{color:var(--text)}
-footer{padding:50px 0 56px;color:var(--muted);text-align:center;font-size:.92rem}
-footer a{color:var(--c1);text-decoration:none}
-@media (max-width:520px){.row{grid-template-columns:110px 1fr 36px}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{padding:18px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line)}
+.stat b{display:block;font-size:2rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+.chart{margin-top:14px;padding:20px;border-radius:var(--r);background:var(--glass);border:1px solid var(--line)}
+.chart h3{margin:0 0 8px;font-size:1rem}
+.row{display:grid;grid-template-columns:170px 1fr 56px;gap:12px;align-items:center;margin:9px 0;font-size:.92rem}
+.row .n{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:12px;border-radius:999px;background:var(--glass2);overflow:hidden}
+.bar{height:100%;border-radius:999px;background:var(--k)}
+.row b{text-align:right}
+footer{margin:70px 0 40px;color:var(--faint);font-size:.88rem;text-align:center}
+footer a{color:var(--accent)}
+@media (max-width:720px){.row{grid-template-columns:112px 1fr 48px}.hero{padding-top:44px}.nav nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <strong>cyclope205</strong>
-    <div><a href="#integrations" data-i18n="nav_int">Intégrations</a><a href="#updates" data-i18n="nav_upd">Mises à jour</a><a href="#stats" data-i18n="nav_stats">Statistiques</a><a href="https://github.com/cyclope205">GitHub</a>
-      <span class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
-      <button type="button" class="theme" id="theme"></button></div>
-  </nav>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">cyclope205</a>
+  <nav data-aria="nav_label"><a href="#integrations" data-i18n="nav_int">Intégrations</a><a href="#updates" data-i18n="nav_upd">Mises à jour</a><a href="#stats" data-i18n="nav_stats">Statistiques</a><a href="https://github.com/cyclope205">GitHub</a></nav>
+  <span class="seg" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+  <button type="button" class="iconbtn" id="theme"></button>
+</div></header>
+<main id="main"><div class="wrap" id="top">
 
   <section class="hero">
-    <span class="badge" data-i18n="badge">✓ Dans la bibliothèque officielle HACS</span>
-    <h1 data-i18n="h1" data-html>Mes intégrations<br>Home Assistant</h1>
-    <p class="lead" data-i18n="lead">Six intégrations open source, simples à installer depuis HACS : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.</p>
+    <span class="eyebrow">Home Assistant · HACS</span>
+    <h1 data-i18n="h1">Des intégrations Home Assistant, simples à installer</h1>
+    <p class="lead" data-i18n="lead">Six intégrations open source disponibles dans la bibliothèque officielle HACS : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.</p>
+    <div class="cta"><a class="btn primary" href="#integrations" data-i18n="cta1">Découvrir les intégrations</a><a class="btn" href="https://github.com/cyclope205" data-i18n="cta2">Voir sur GitHub</a></div>
   </section>
 
   <section id="integrations">
-    <h2 data-i18n="h2_int">Mes intégrations</h2>
+    <h2 data-i18n="h2_int">Intégrations</h2>
+    <div class="toolbar">
+      <div class="search"><input id="q" type="search" autocomplete="off"></div>
+      <div class="chips" role="group" aria-label="Filtres">
+        <button type="button" class="chip" data-cat="all" aria-pressed="true" data-i18n="c_all">Toutes</button>
+        <button type="button" class="chip" data-cat="kitchen" aria-pressed="false" data-i18n="c_kitchen">Cuisine</button>
+        <button type="button" class="chip" data-cat="energy" aria-pressed="false" data-i18n="c_energy">Énergie</button>
+        <button type="button" class="chip" data-cat="media" aria-pressed="false" data-i18n="c_media">Multimédia</button>
+        <button type="button" class="chip" data-cat="family" aria-pressed="false" data-i18n="c_family">Famille</button>
+        <button type="button" class="chip" data-cat="tools" aria-pressed="false" data-i18n="c_tools">Outils</button>
+      </div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
+    <p class="note" data-i18n="catNote">Catégories : classement éditorial, non issu de GitHub.</p>
+    <p class="prereq" data-i18n="prereq" data-html><strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.</p>
   </section>
-
-  <p class="prereq" data-i18n="prereq" data-html><strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.</p>
 
   <section id="updates">
     <h2 data-i18n="h2_upd">Dernières mises à jour</h2>
@@ -141,72 +159,75 @@ footer a{color:var(--c1);text-decoration:none}
   </section>
 
   <section id="stats">
+    <h2 data-i18n="h2_stats">Statistiques GitHub</h2>
     <div class="stats">
-      <div class="stat" style="--k:var(--c1)"><b id="s-int">6</b><span data-i18n="l_int">intégrations</span></div>
-      <div class="stat" style="--k:var(--c4)"><b id="s-stars">27</b><span data-i18n="l_stars">étoiles GitHub</span></div>
-      <div class="stat" style="--k:var(--c5)"><b id="s-dl">4295</b><span data-i18n="l_dl">téléchargements (toutes versions)</span></div>
-      <div class="stat" style="--k:var(--c3)"><b id="s-forks">3</b><span data-i18n="l_forks">forks</span></div>
+      <div class="stat"><b id="s-int">6</b><span data-i18n="l_int">intégrations</span></div>
+      <div class="stat"><b id="s-stars">27</b><span data-i18n="l_stars">étoiles GitHub</span></div>
+      <div class="stat"><b id="s-dl">4295</b><span data-i18n="l_dl">téléchargements (toutes versions)</span></div>
+      <div class="stat"><b id="s-forks">3</b><span data-i18n="l_forks">forks</span></div>
     </div>
-    <p class="asof" id="asof"></p>
-
-    <h2 data-i18n="h2_dl">Téléchargements par intégration</h2>
-    <div class="chart" id="chart"></div>
+    <div class="chart"><h3 data-i18n="h2_dl">Téléchargements par intégration</h3><div id="chart"></div></div>
+    <p class="note" id="asof"></p>
   </section>
-
-  <footer>
-    <p><span data-i18n="foot">Un bug ou une idée ? Ouvre une issue sur le dépôt concerné</span> ·
-    <a href="https://github.com/cyclope205">github.com/cyclope205</a></p>
-  </footer>
-</div>
+</div></main>
+<footer><div class="wrap"><span data-i18n="foot">Un bug ou une idée ? Ouvre une issue sur le dépôt concerné.</span> · <a href="https://github.com/cyclope205">github.com/cyclope205</a></div></footer>
 
 <script>
-// Données de secours (relevées le 9 déc. 2026). La page les remplace par les valeurs en direct si les API répondent.
+// Données de secours (relevées le 9 déc. 2026). La page les remplace par data.json, puis par l'API GitHub en direct.
 var REPOS = [
-  {repo:"recettes-express", date:"2026-12-07",       id:1363847278, name:"Recettes Express",       ico:"🍳", k:"var(--c4)", stars:5,  forks:0, dl:311,  ver:"v1.12.24",
-   desc:{fr:"Suggestions de recettes à partir des aliments du frigo et du garde-manger (ajout par photo + IA), avec déduction du stock.",
-         en:"Recipe suggestions based on what is in your fridge and pantry (add items by photo + AI), with automatic stock deduction."}},
-  {repo:"suivi-stock-pellet", date:"2026-12-07",     id:1354620956, name:"Suivi stock pellet",     ico:"🔥", k:"var(--c6)", stars:7,  forks:0, dl:2003,  ver:"v1.13.24",
-   desc:{fr:"Suivi du stock, de la consommation et des achats de granulés de bois pour Home Assistant, avec carte Lovelace intégrée.",
-         en:"Track wood pellet stock, consumption and purchases in Home Assistant, with a built-in Lovelace card."}},
-  {repo:"programme-tnt-fr", date:"2026-12-07",       id:1343161918, name:"Programme TNT FR",       ico:"📺", k:"var(--c1)", stars:10, forks:2, dl:1488,  ver:"v3.0.16",
-   desc:{fr:"Intégration Home Assistant + carte Lovelace pour le programme TV des chaînes TNT françaises.",
-         en:"Home Assistant integration + Lovelace card for the French digital TV (TNT) channel schedule."}},
-  {repo:"sidebar-shortcuts", date:"2026-12-08",      id:1439232192, name:"Sidebar Shortcuts",      ico:"🧭", k:"var(--c5)", stars:1,  forks:0, dl:184,  ver:"v1.3.3",
-   desc:{fr:"Ajoutez des raccourcis vers n'importe quelle page dans le menu latéral de Home Assistant, sans YAML ni redémarrage.",
-         en:"Add shortcuts to any page in the Home Assistant sidebar, with no YAML and no restart."}},
-  {repo:"anniversary-celebration", date:"2026-12-07",id:1455782901, name:"Anniversary Celebration",ico:"🎂", k:"var(--c3)", stars:0,  forks:0, dl:48,  ver:"v1.3.0",
+  {repo:"anniversary-celebration",name:"Anniversary Celebration",ico:"🎂",k:"var(--k1)",cat:"family",stars:0,forks:0,dl:48,ver:"v1.3.0",date:"2026-12-07",
    desc:{fr:"Anniversaires des vivants et souvenirs des personnes décédées, avec une carte qui se construit automatiquement et des notifications fiables, à condition que Home Assistant soit en ligne.",
          en:"Birthdays of the living and remembrance of loved ones who have passed, with a card that builds itself and reliable notifications, as long as Home Assistant is online."}},
-  {repo:"changelog-traduction", date:"2026-10-28",   id:1342747213, name:"Changelog Traduction",   ico:"🌍", k:"var(--c2)", stars:4,  forks:1, dl:261, ver:"v2.1.19",
+  {repo:"changelog-traduction",name:"Changelog Traduction",ico:"🌍",k:"var(--k2)",cat:"tools",stars:4,forks:1,dl:261,ver:"v2.1.19",date:"2026-10-28",
    desc:{fr:"Traduit les notes de version des mises à jour disponibles (HACS, modules complémentaires, HA Core) avec ton entité AI Task.",
-         en:"Translates the release notes of available updates (HACS, add-ons, HA Core) using your AI Task entity."}}
+         en:"Translates the release notes of available updates (HACS, add-ons, HA Core) using your AI Task entity."}},
+  {repo:"programme-tnt-fr",name:"Programme TNT FR",ico:"📺",k:"var(--k3)",cat:"media",stars:10,forks:2,dl:1488,ver:"v3.0.16",date:"2026-12-07",
+   desc:{fr:"Intégration Home Assistant + carte Lovelace pour le programme TV des chaînes TNT françaises.",
+         en:"Home Assistant integration + Lovelace card for the French digital TV (TNT) channel schedule."}},
+  {repo:"recettes-express",name:"Recettes Express",ico:"🍳",k:"var(--k4)",cat:"kitchen",stars:5,forks:0,dl:311,ver:"v1.12.24",date:"2026-12-07",
+   desc:{fr:"Suggestions de recettes à partir des aliments du frigo et du garde-manger (ajout par photo + IA), avec déduction du stock.",
+         en:"Recipe suggestions based on what is in your fridge and pantry (add items by photo + AI), with automatic stock deduction."}},
+  {repo:"suivi-stock-pellet",name:"Suivi stock pellet",ico:"🔥",k:"var(--k5)",cat:"energy",stars:7,forks:0,dl:2003,ver:"v1.13.24",date:"2026-12-07",
+   desc:{fr:"Suivi du stock, de la consommation et des achats de granulés de bois pour Home Assistant, avec carte Lovelace intégrée.",
+         en:"Track wood pellet stock, consumption and purchases in Home Assistant, with a built-in Lovelace card."}},
+  {repo:"sidebar-shortcuts",name:"Sidebar Shortcuts",ico:"🧭",k:"var(--k6)",cat:"tools",stars:1,forks:0,dl:184,ver:"v1.3.3",date:"2026-12-08",
+   desc:{fr:"Ajoutez des raccourcis vers n'importe quelle page dans le menu latéral de Home Assistant, sans YAML ni redémarrage.",
+         en:"Add shortcuts to any page in the Home Assistant sidebar, with no YAML and no restart."}}
 ];
 
 var I18N = {
-  fr:{nav_int:"Intégrations",nav_upd:"Mises à jour",nav_stats:"Statistiques",
-    badge:"✓ Dans la bibliothèque officielle HACS",
-    h1:"Mes intégrations<br>Home Assistant",
-    lead:"Six intégrations open source, simples à installer depuis HACS : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.",
-    h2_int:"Mes intégrations",h2_upd:"Dernières mises à jour",notes:"Notes de version",today:"aujourd'hui",yest:"hier",ago:function(n){return "il y a "+n+" jours"},
+  fr:{skip:"Aller au contenu",nav_label:"Navigation principale",nav_int:"Intégrations",nav_upd:"Mises à jour",nav_stats:"Statistiques",
+    h1:"Des intégrations Home Assistant, simples à installer",
+    lead:"Six intégrations open source disponibles dans la bibliothèque officielle HACS : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.",
+    cta1:"Découvrir les intégrations",cta2:"Voir sur GitHub",h2_int:"Intégrations",search:"Rechercher une intégration…",
+    c_all:"Toutes",c_kitchen:"Cuisine",c_energy:"Énergie",c_media:"Multimédia",c_family:"Famille",c_tools:"Outils",
+    count1:" intégration",countN:" intégrations",none:"Aucune intégration ne correspond à ta recherche.",
+    catNote:"Catégories : classement éditorial, non issu de GitHub.",
     prereq:"<strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.",
-    l_int:"intégrations",l_stars:"étoiles GitHub",l_dl:"téléchargements (toutes versions)",l_forks:"forks",
+    h2_upd:"Dernières mises à jour",notes:"Notes de version",today:"aujourd'hui",yest:"hier",ago:function(n){return "il y a "+n+" jours"},
+    h2_stats:"Statistiques GitHub",l_int:"intégrations",l_stars:"étoiles GitHub",l_dl:"téléchargements (toutes versions)",l_forks:"forks",
     h2_dl:"Téléchargements par intégration",
-    foot:"Un bug ou une idée ? Ouvre une issue sur le dépôt concerné",
-    install:"Installer dans HACS",theme_light:"Passer en thème clair",theme_dark:"Passer en thème sombre",share:"🔗 Partager",copied:"✓ Lien copié",shotalt:"Capture d'écran de",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
+    foot:"Un bug ou une idée ? Ouvre une issue sur le dépôt concerné.",
+    install:"Installer dans HACS",repo:"Dépôt ↗",bug:"Signaler un bug",rel:"Versions",share:"🔗 Partager",copied:"✓ Lien copié",
+    theme_light:"Passer en thème clair",theme_dark:"Passer en thème sombre",
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
     asof_live:"Chiffres en direct (GitHub). Téléchargements = toutes les versions publiées.",
     locale:"fr-FR"},
-  en:{nav_int:"Integrations",nav_upd:"Updates",nav_stats:"Statistics",
-    badge:"✓ In the official HACS library",
-    h1:"My Home Assistant<br>integrations",
-    lead:"Six open-source integrations, easy to install from HACS: cooking, pellet heating, TV, interface, memories and updates.",
-    h2_int:"My integrations",h2_upd:"Latest updates",notes:"Release notes",today:"today",yest:"yesterday",ago:function(n){return n+" days ago"},
+  en:{skip:"Skip to content",nav_label:"Main navigation",nav_int:"Integrations",nav_upd:"Updates",nav_stats:"Statistics",
+    h1:"Home Assistant integrations, easy to install",
+    lead:"Six open-source integrations available in the official HACS library: cooking, pellet heating, TV, interface, memories and updates.",
+    cta1:"Discover the integrations",cta2:"View on GitHub",h2_int:"Integrations",search:"Search an integration…",
+    c_all:"All",c_kitchen:"Kitchen",c_energy:"Energy",c_media:"Media",c_family:"Family",c_tools:"Tools",
+    count1:" integration",countN:" integrations",none:"No integration matches your search.",
+    catNote:"Categories: editorial grouping, not from GitHub.",
     prereq:"<strong>Prerequisite:</strong> HACS must be installed in your Home Assistant.",
-    l_int:"integrations",l_stars:"GitHub stars",l_dl:"downloads (all versions)",l_forks:"forks",
+    h2_upd:"Latest updates",notes:"Release notes",today:"today",yest:"yesterday",ago:function(n){return n+" days ago"},
+    h2_stats:"GitHub statistics",l_int:"integrations",l_stars:"GitHub stars",l_dl:"downloads (all versions)",l_forks:"forks",
     h2_dl:"Downloads per integration",
-    foot:"A bug or an idea? Open an issue on the relevant repository",
-    install:"Install in HACS",theme_light:"Switch to light theme",theme_dark:"Switch to dark theme",share:"🔗 Share",copied:"✓ Link copied",shotalt:"Screenshot of",repo:"View repository →",bug:"Report a bug",rel:"Releases",
+    foot:"A bug or an idea? Open an issue on the relevant repository.",
+    install:"Install in HACS",repo:"Repository ↗",bug:"Report a bug",rel:"Releases",share:"🔗 Share",copied:"✓ Link copied",
+    theme_light:"Switch to light theme",theme_dark:"Switch to dark theme",
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
     asof_live:"Live figures (GitHub). Downloads = all published releases.",
@@ -214,79 +235,103 @@ var I18N = {
 };
 var lang = 'fr';
 try { var sv = localStorage.getItem('lang'); if (sv==='fr'||sv==='en') lang = sv; else if (!/^fr/i.test(navigator.language||'fr')) lang = 'en'; } catch(e){}
-var asofState = {k:'fb'};
+var q = '', cat = 'all', asofState = {k:'fb'};
+var grid = document.getElementById('grid');
+function t(){ return I18N[lang]; }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+function norm(s){ return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function fmtDate(d){ return new Date(d+'T12:00:00').toLocaleDateString(t().locale,{day:'numeric',month:'long',year:'numeric'}); }
+
 function setAsof(){
-  var t = I18N[lang], el = document.getElementById('asof');
-  el.textContent = asofState.k==='data' ? t.asof_data(new Date(asofState.d+'T12:00:00').toLocaleDateString(t.locale,{day:'numeric',month:'long',year:'numeric'}))
-                 : asofState.k==='live' ? t.asof_live : t.asof_fb;
-}
-function applyLang(){
-  var t = I18N[lang];
-  document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(function(el){
-    var v = t[el.getAttribute('data-i18n')];
-    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
-  });
-  document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===lang ? 'true':'false'); });
-  render(); setAsof(); setThemeBtn();
+  var T = t(), el = document.getElementById('asof');
+  el.textContent = asofState.k==='data' ? T.asof_data(fmtDate(asofState.d)) : asofState.k==='live' ? T.asof_live : T.asof_fb;
 }
 function curTheme(){ return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
 function setThemeBtn(){
-  var b = document.getElementById('theme'), l = curTheme() === 'light', s = l ? I18N[lang].theme_dark : I18N[lang].theme_light;
+  var b = document.getElementById('theme'), l = curTheme() === 'light', s = l ? t().theme_dark : t().theme_light;
   b.textContent = l ? '🌙' : '☀️'; b.setAttribute('aria-label', s); b.title = s;
 }
-document.getElementById('theme').addEventListener('click', function(){
-  var n = curTheme() === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = n;
-  try{ localStorage.setItem('theme', n); }catch(e){} setThemeBtn();
-});
-document.querySelectorAll('.lang button').forEach(function(b){
-  b.addEventListener('click', function(){ lang = b.dataset.lang; try{ localStorage.setItem('lang', lang); }catch(e){} applyLang(); });
-});
-
-function render(){
-  var t = I18N[lang];
-  var grid = document.getElementById('grid'), chart = document.getElementById('chart');
-  grid.innerHTML = ''; chart.innerHTML = '';
-  var max = Math.max.apply(null, REPOS.map(function(r){return r.dl})) || 1;
-  REPOS.forEach(function(r){
-    var a = document.createElement('article'); a.className = 'card' + (r.shot ? ' has-shot' : ''); a.style.setProperty('--k', r.k);
-    var shot = r.shot ? '<div class="shot"><img src="'+r.shot+'" alt="'+t.shotalt+' '+r.name+'" decoding="async" width="368" height="302"></div>' : '';
-    a.innerHTML = shot + '<span class="tag">HACS</span><div class="ico">'+r.ico+'</div><h3>'+r.name+'</h3><p>'+r.desc[lang]+'</p>'
-      + '<div class="meta"><span>⭐ '+r.stars+'</span><span>⬇ '+r.dl+'</span><span>'+r.ver+'</span></div>'
-      + '<div class="links"><a class="hacs" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&repository='+r.repo+'">'+t.install+'</a>'
-      + '<a href="https://github.com/cyclope205/'+r.repo+'">'+t.repo+'</a>'
-      + '<a class="sec" href="https://github.com/cyclope205/'+r.repo+'/issues">'+t.bug+'</a>'
-      + '<a class="sec" href="https://github.com/cyclope205/'+r.repo+'/releases">'+t.rel+'</a>'
-      + '<button type="button" class="share">'+t.share+'</button></div>';
-    a.querySelector('.share').addEventListener('click', function(ev){
-      var btn = ev.currentTarget, url = 'https://github.com/cyclope205/'+r.repo;
-      var done = function(){ btn.textContent = t.copied; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = t.share; btn.classList.remove('ok'); }, 2000); };
-      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function(){ window.prompt('', url); }); }
-      else { window.prompt('', url); }
-    });
-    grid.appendChild(a);
-    var row = document.createElement('div'); row.className = 'row'; row.style.setProperty('--k', r.k);
-    row.innerHTML = '<span class="name">'+r.name+'</span><div class="track"><div class="bar" data-w="'+Math.max(r.dl/max*100,3)+'"></div></div><b>'+r.dl+'</b>';
-    chart.appendChild(row);
+function applyLang(){
+  var T = t();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var v = T[el.getAttribute('data-i18n')];
+    if (v === undefined) return;
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
   });
-  requestAnimationFrame(function(){ setTimeout(function(){
-    document.querySelectorAll('.bar').forEach(function(b){ b.style.width = b.dataset.w + '%'; });
-  }, 60); });
-  var sum = function(k){ return REPOS.reduce(function(t,r){return t + r[k]}, 0); };
+  var nav = document.querySelector('[data-aria]'); if (nav) nav.setAttribute('aria-label', T[nav.getAttribute('data-aria')]);
+  var qi = document.getElementById('q'); qi.placeholder = T.search; qi.setAttribute('aria-label', T.search);
+  document.querySelectorAll('.seg button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===lang ? 'true':'false'); });
+  setThemeBtn(); setAsof(); render();
+}
+
+function cardHtml(r){
+  var T = t();
+  return '<article class="card" style="--k:'+r.k+'"><div class="top"><div class="ico" aria-hidden="true">'+r.ico+'</div><div><h3>'+esc(r.name)+'</h3><span class="tag">'+T['c_'+r.cat]+'</span></div></div>'
+    + '<p>'+esc(r.desc[lang])+'</p>'
+    + '<div class="meta"><span class="ver">'+esc(r.ver)+'</span><span>⭐ '+r.stars+'</span><span>⬇ '+r.dl+'</span></div>'
+    + '<div class="actions"><a class="btn primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>'
+    + '<a class="link" href="https://github.com/cyclope205/'+r.repo+'">'+T.repo+'</a>'
+    + '<a class="link" href="https://github.com/cyclope205/'+r.repo+'/issues">'+T.bug+'</a>'
+    + '<a class="link" href="https://github.com/cyclope205/'+r.repo+'/releases">'+T.rel+'</a>'
+    + '<button type="button" class="btn share" data-repo="'+r.repo+'">'+T.share+'</button></div></article>';
+}
+function filter(){
+  var T = t(), nq = norm(q.trim());
+  var list = REPOS.filter(function(r){
+    return (cat==='all' || r.cat===cat) && (!nq || norm(r.name+' '+r.desc.fr+' '+r.desc.en+' '+r.repo).indexOf(nq) > -1);
+  });
+  grid.innerHTML = list.length ? list.map(cardHtml).join('') : '<div class="empty">'+T.none+'</div>';
+  document.getElementById('count').textContent = list.length + (list.length>1 ? T.countN : T.count1);
+}
+function render(){
+  var T = t();
+  filter();
+  var sum = function(k){ return REPOS.reduce(function(a,r){return a + r[k]}, 0); };
+  document.getElementById('s-int').textContent = REPOS.length;
   document.getElementById('s-stars').textContent = sum('stars');
   document.getElementById('s-dl').textContent = sum('dl');
   document.getElementById('s-forks').textContent = sum('forks');
+  var max = Math.max.apply(null, REPOS.map(function(r){return r.dl})) || 1;
+  document.getElementById('chart').innerHTML = REPOS.slice().sort(function(a,b){return b.dl-a.dl}).map(function(r){
+    return '<div class="row" style="--k:'+r.k+'"><span class="n">'+esc(r.name)+'</span><div class="track"><div class="bar" style="width:'+Math.max(r.dl/max*100,3)+'%"></div></div><b>'+r.dl+'</b></div>';
+  }).join('');
   var upd = document.getElementById('upd'); upd.innerHTML = '';
   var now = new Date(); now.setHours(12,0,0,0);
   REPOS.filter(function(r){return r.date}).sort(function(a,b){return a.date < b.date ? 1 : a.date > b.date ? -1 : 0}).forEach(function(r){
     var d = new Date(r.date+'T12:00:00'), n = Math.round((now - d)/86400000);
-    var rel = n <= 0 ? t.today : n === 1 ? t.yest : t.ago(n);
+    var rel = n <= 0 ? T.today : n === 1 ? T.yest : T.ago(n);
     var a = document.createElement('a'); a.style.setProperty('--k', r.k);
-    a.href = 'https://github.com/cyclope205/'+r.repo+'/releases/tag/'+r.ver;
-    a.innerHTML = '<span class="u-ico">'+r.ico+'</span><span class="u-name">'+r.name+'<span class="u-meta">'+d.toLocaleDateString(t.locale,{day:'numeric',month:'long',year:'numeric'})+' · '+rel+' · '+t.notes+' →</span></span><span class="u-ver">'+r.ver+'</span>';
+    a.href = 'https://github.com/cyclope205/'+r.repo+'/releases/tag/'+encodeURIComponent(r.ver);
+    a.innerHTML = '<span class="ico" aria-hidden="true">'+r.ico+'</span><span class="u-name">'+esc(r.name)+'<span class="u-meta">'+d.toLocaleDateString(T.locale,{day:'numeric',month:'long',year:'numeric'})+' · '+rel+' · '+T.notes+' →</span></span><span class="u-ver">'+esc(r.ver)+'</span>';
     upd.appendChild(a);
   });
 }
+
+document.querySelectorAll('.seg button').forEach(function(b){
+  b.addEventListener('click', function(){ lang = b.dataset.lang; try{ localStorage.setItem('lang', lang); }catch(e){} applyLang(); });
+});
+document.getElementById('theme').addEventListener('click', function(){
+  var n = curTheme() === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = n;
+  try{ localStorage.setItem('theme', n); }catch(e){} setThemeBtn();
+});
+var qi = document.getElementById('q');
+qi.addEventListener('input', function(){ q = qi.value; filter(); });
+document.querySelectorAll('.chip').forEach(function(b){
+  b.addEventListener('click', function(){
+    cat = b.dataset.cat;
+    document.querySelectorAll('.chip').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.cat===cat ? 'true':'false'); });
+    filter();
+  });
+});
+grid.addEventListener('click', function(ev){
+  var btn = ev.target.closest ? ev.target.closest('.share') : null;
+  if (!btn) return;
+  var T = t(), url = 'https://github.com/cyclope205/'+btn.dataset.repo;
+  var done = function(){ btn.textContent = T.copied; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = T.share; btn.classList.remove('ok'); }, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function(){ window.prompt('', url); }); }
+  else { window.prompt('', url); }
+});
 applyLang();
 
 // 1) data.json (généré chaque jour par GitHub Actions) ; 2) sinon API GitHub en direct ; 3) sinon valeurs de secours ci-dessus.
@@ -307,7 +352,7 @@ function liveFallback(){
     return Promise.all(REPOS.map(function(r){
       var g = gh.find(function(x){return x.name === r.repo});
       if (g){ r.stars = g.stargazers_count; r.forks = g.forks_count; }
-      return sumDownloads(r.repo).then(function(t){ r.dl = t; });
+      return sumDownloads(r.repo).then(function(n){ r.dl = n; });
     }));
   }).then(function(){ asofState = {k:'live'}; render(); setAsof(); });
 }
