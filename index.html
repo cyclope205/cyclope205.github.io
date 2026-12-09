@@ -9,14 +9,22 @@
 <meta property="og:title" content="cyclope205 – Intégrations Home Assistant">
 <meta property="og:description" content="Six intégrations Home Assistant open source, disponibles dans la bibliothèque officielle HACS.">
 <meta property="og:url" content="https://cyclope205.github.io/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cyclope205.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="cyclope205 – Intégrations Home Assistant">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cyclope205.github.io/og-image.png">
+<meta name="color-scheme" content="dark light">
+<script>try{var th=localStorage.getItem('theme');if(th!=='light'&&th!=='dark')th=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=th}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <meta name="description" content="Mes intégrations Home Assistant disponibles dans la bibliothèque officielle HACS : recettes, granulés, TNT, raccourcis, anniversaires, traduction des changelogs.">
 <style>
 :root{
   --bg:#080b1a;--bg2:#10163a;--card:rgba(255,255,255,.07);--border:rgba(255,255,255,.14);
-  --text:#f4f6ff;--muted:#aab4d6;
+  --text:#f4f6ff;--muted:#aab4d6;--soft:rgba(255,255,255,.08);--onk:#06081a;color-scheme:dark;
   --c1:#00e0ff;--c2:#8b5cf6;--c3:#ff3d9a;--c4:#ffb020;--c5:#22e58b;--c6:#ff6b3d;
 }
+html[data-theme="light"]{--bg:#f5f8ff;--bg2:#e4eaff;--card:rgba(255,255,255,.78);--border:rgba(16,22,58,.14);--text:#0f1533;--muted:#4a5578;--soft:rgba(16,22,58,.08);--onk:#fff;--c1:#0e7490;--c2:#6d28d9;--c3:#be185d;--c4:#b45309;--c5:#047857;--c6:#c2410c;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;
@@ -24,6 +32,7 @@ body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
              radial-gradient(800px 500px at 100% 5%,rgba(255,61,154,.25),transparent 60%),
              radial-gradient(900px 600px at 50% 110%,rgba(139,92,246,.30),transparent 60%),
              linear-gradient(180deg,var(--bg),var(--bg2))}
+html[data-theme="light"] body{background:radial-gradient(900px 500px at 8% -5%,rgba(0,224,255,.20),transparent 60%),radial-gradient(800px 500px at 100% 5%,rgba(255,61,154,.14),transparent 60%),radial-gradient(900px 600px at 50% 110%,rgba(139,92,246,.16),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2))}
 .wrap{max-width:1060px;margin:0 auto;padding:0 22px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
 nav strong{letter-spacing:.4px}
@@ -33,6 +42,9 @@ nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
 .lang{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
 .lang button{all:unset;cursor:pointer;padding:3px 11px;font-size:.8rem;font-weight:800;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:linear-gradient(90deg,var(--c1),var(--c2));color:#fff}
+.theme{all:unset;cursor:pointer;width:30px;height:30px;display:inline-grid;place-items:center;border:1px solid var(--border);border-radius:999px;font-size:.95rem;box-sizing:border-box}
+.theme:hover{border-color:var(--c1)}
+.theme:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 .lang button:focus-visible{outline:2px solid var(--c1);outline-offset:-2px}
 nav a:hover{color:var(--text)}
 .hero{padding:60px 0 24px;text-align:center}
@@ -52,7 +64,7 @@ h2{font-size:1.65rem;margin:58px 0 20px}
 .chart{padding:22px;border-radius:18px;border:1px solid var(--border);background:var(--card)}
 .row{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;margin:10px 0;font-size:.92rem}
 .row .name{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.track{height:14px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.track{height:14px;border-radius:999px;background:var(--soft);overflow:hidden}
 .bar{height:100%;width:0;border-radius:999px;background:var(--k);transition:width 1s cubic-bezier(.2,.8,.2,1)}
 .row b{text-align:right}
 
@@ -71,12 +83,12 @@ h2{font-size:1.65rem;margin:58px 0 20px}
 .card h3{margin:4px 0 0;font-size:1.18rem}
 .card p{margin:0;color:var(--muted);flex:1;font-size:.96rem}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
-.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--text)}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--text)}
 .card a{color:var(--k);font-weight:800;text-decoration:none}
 .card a:hover{text-decoration:underline}
 
 .links{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
-.card a.hacs{padding:8px 16px;border-radius:10px;background:var(--k);color:#06081a;font-weight:900}
+.card a.hacs{padding:8px 16px;border-radius:10px;background:var(--k);color:var(--onk);font-weight:900}
 .card a.hacs:hover{text-decoration:none;filter:brightness(1.1)}
 .links a.sec{color:var(--muted);font-weight:600}
 .share{font:inherit;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s}
@@ -106,7 +118,8 @@ footer a{color:var(--c1);text-decoration:none}
   <nav>
     <strong>cyclope205</strong>
     <div><a href="#integrations" data-i18n="nav_int">Intégrations</a><a href="#updates" data-i18n="nav_upd">Mises à jour</a><a href="#stats" data-i18n="nav_stats">Statistiques</a><a href="https://github.com/cyclope205">GitHub</a>
-      <span class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span></div>
+      <span class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+      <button type="button" class="theme" id="theme"></button></div>
   </nav>
 
   <section class="hero">
@@ -179,7 +192,7 @@ var I18N = {
     l_int:"intégrations",l_stars:"étoiles GitHub",l_dl:"téléchargements (toutes versions)",l_forks:"forks",
     h2_dl:"Téléchargements par intégration",
     foot:"Un bug ou une idée ? Ouvre une issue sur le dépôt concerné",
-    install:"Installer dans HACS",share:"🔗 Partager",copied:"✓ Lien copié",shotalt:"Capture d'écran de",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
+    install:"Installer dans HACS",theme_light:"Passer en thème clair",theme_dark:"Passer en thème sombre",share:"🔗 Partager",copied:"✓ Lien copié",shotalt:"Capture d'écran de",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
     asof_live:"Chiffres en direct (GitHub). Téléchargements = toutes les versions publiées.",
@@ -193,7 +206,7 @@ var I18N = {
     l_int:"integrations",l_stars:"GitHub stars",l_dl:"downloads (all versions)",l_forks:"forks",
     h2_dl:"Downloads per integration",
     foot:"A bug or an idea? Open an issue on the relevant repository",
-    install:"Install in HACS",share:"🔗 Share",copied:"✓ Link copied",shotalt:"Screenshot of",repo:"View repository →",bug:"Report a bug",rel:"Releases",
+    install:"Install in HACS",theme_light:"Switch to light theme",theme_dark:"Switch to dark theme",share:"🔗 Share",copied:"✓ Link copied",shotalt:"Screenshot of",repo:"View repository →",bug:"Report a bug",rel:"Releases",
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
     asof_live:"Live figures (GitHub). Downloads = all published releases.",
@@ -215,8 +228,17 @@ function applyLang(){
     if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
   });
   document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang===lang ? 'true':'false'); });
-  render(); setAsof();
+  render(); setAsof(); setThemeBtn();
 }
+function curTheme(){ return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
+function setThemeBtn(){
+  var b = document.getElementById('theme'), l = curTheme() === 'light', s = l ? I18N[lang].theme_dark : I18N[lang].theme_light;
+  b.textContent = l ? '🌙' : '☀️'; b.setAttribute('aria-label', s); b.title = s;
+}
+document.getElementById('theme').addEventListener('click', function(){
+  var n = curTheme() === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = n;
+  try{ localStorage.setItem('theme', n); }catch(e){} setThemeBtn();
+});
 document.querySelectorAll('.lang button').forEach(function(b){
   b.addEventListener('click', function(){ lang = b.dataset.lang; try{ localStorage.setItem('lang', lang); }catch(e){} applyLang(); });
 });
