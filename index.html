@@ -79,6 +79,9 @@ h2{font-size:1.65rem;margin:58px 0 20px}
 .card a.hacs{padding:8px 16px;border-radius:10px;background:var(--k);color:#06081a;font-weight:900}
 .card a.hacs:hover{text-decoration:none;filter:brightness(1.1)}
 .links a.sec{color:var(--muted);font-weight:600}
+.share{font:inherit;font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:border-color .2s,color .2s}
+.share:hover{border-color:var(--k);color:var(--text)}
+.share.ok{border-color:var(--k);color:var(--k)}
 .upd{display:grid;gap:10px}
 .upd a{display:grid;grid-template-columns:46px 1fr auto;gap:6px 14px;align-items:center;padding:14px 18px;border:1px solid var(--border);background:var(--card);border-radius:14px;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
 .upd a:hover{border-color:var(--k);transform:translateX(3px)}
@@ -176,7 +179,7 @@ var I18N = {
     l_int:"intégrations",l_stars:"étoiles GitHub",l_dl:"téléchargements (toutes versions)",l_forks:"forks",
     h2_dl:"Téléchargements par intégration",
     foot:"Un bug ou une idée ? Ouvre une issue sur le dépôt concerné",
-    install:"Installer dans HACS",shotalt:"Capture d'écran de",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
+    install:"Installer dans HACS",share:"🔗 Partager",copied:"✓ Lien copié",shotalt:"Capture d'écran de",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
     asof_live:"Chiffres en direct (GitHub). Téléchargements = toutes les versions publiées.",
@@ -190,7 +193,7 @@ var I18N = {
     l_int:"integrations",l_stars:"GitHub stars",l_dl:"downloads (all versions)",l_forks:"forks",
     h2_dl:"Downloads per integration",
     foot:"A bug or an idea? Open an issue on the relevant repository",
-    install:"Install in HACS",shotalt:"Screenshot of",repo:"View repository →",bug:"Report a bug",rel:"Releases",
+    install:"Install in HACS",share:"🔗 Share",copied:"✓ Link copied",shotalt:"Screenshot of",repo:"View repository →",bug:"Report a bug",rel:"Releases",
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
     asof_live:"Live figures (GitHub). Downloads = all published releases.",
@@ -231,7 +234,14 @@ function render(){
       + '<div class="links"><a class="hacs" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&repository='+r.repo+'">'+t.install+'</a>'
       + '<a href="https://github.com/cyclope205/'+r.repo+'">'+t.repo+'</a>'
       + '<a class="sec" href="https://github.com/cyclope205/'+r.repo+'/issues">'+t.bug+'</a>'
-      + '<a class="sec" href="https://github.com/cyclope205/'+r.repo+'/releases">'+t.rel+'</a></div>';
+      + '<a class="sec" href="https://github.com/cyclope205/'+r.repo+'/releases">'+t.rel+'</a>'
+      + '<button type="button" class="share">'+t.share+'</button></div>';
+    a.querySelector('.share').addEventListener('click', function(ev){
+      var btn = ev.currentTarget, url = 'https://github.com/cyclope205/'+r.repo;
+      var done = function(){ btn.textContent = t.copied; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = t.share; btn.classList.remove('ok'); }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function(){ window.prompt('', url); }); }
+      else { window.prompt('', url); }
+    });
     grid.appendChild(a);
     var row = document.createElement('div'); row.className = 'row'; row.style.setProperty('--k', r.k);
     row.innerHTML = '<span class="name">'+r.name+'</span><div class="track"><div class="bar" data-w="'+Math.max(r.dl/max*100,3)+'"></div></div><b>'+r.dl+'</b>';
