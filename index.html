@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cyclope205 – Intégrations Home Assistant</title>
+<meta name="description" content="Mes intégrations Home Assistant disponibles dans la bibliothèque officielle HACS : recettes, granulés, TNT, raccourcis, anniversaires, traduction des changelogs.">
+<style>
+:root{
+  --bg:#080b1a;--bg2:#10163a;--card:rgba(255,255,255,.07);--border:rgba(255,255,255,.14);
+  --text:#f4f6ff;--muted:#aab4d6;
+  --c1:#00e0ff;--c2:#8b5cf6;--c3:#ff3d9a;--c4:#ffb020;--c5:#22e58b;--c6:#ff6b3d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;
+  background:radial-gradient(900px 500px at 8% -5%,rgba(0,224,255,.28),transparent 60%),
+             radial-gradient(800px 500px at 100% 5%,rgba(255,61,154,.25),transparent 60%),
+             radial-gradient(900px 600px at 50% 110%,rgba(139,92,246,.30),transparent 60%),
+             linear-gradient(180deg,var(--bg),var(--bg2))}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+nav strong{letter-spacing:.4px}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover{color:var(--text)}
+.hero{padding:60px 0 24px;text-align:center}
+.badge{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--c5);font-size:.85rem;font-weight:700}
+h1{font-size:clamp(2.3rem,6.5vw,4rem);line-height:1.08;margin:18px 0 14px;
+  background:linear-gradient(90deg,var(--c1),var(--c2) 45%,var(--c3) 75%,var(--c4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:640px;margin:0 auto 28px;color:var(--muted);font-size:1.1rem}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:44px 0 6px}
+.stat{padding:18px 16px;border-radius:16px;text-align:center;border:1px solid var(--border);background:var(--card);position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--k)}
+.stat b{display:block;font-size:2.1rem;line-height:1.15;color:var(--k)}
+.stat span{color:var(--muted);font-size:.85rem}
+.asof{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.8rem}
+
+h2{font-size:1.65rem;margin:58px 0 20px}
+.chart{padding:22px;border-radius:18px;border:1px solid var(--border);background:var(--card)}
+.row{display:grid;grid-template-columns:150px 1fr 44px;gap:12px;align-items:center;margin:10px 0;font-size:.92rem}
+.row .name{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:14px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar{height:100%;width:0;border-radius:999px;background:var(--k);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row b{text-align:right}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{position:relative;padding:22px;border:1px solid var(--border);background:var(--card);border-radius:18px;
+  display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--k)}
+.card:hover{transform:translateY(-5px);border-color:var(--k);box-shadow:0 14px 34px -14px var(--k)}
+.ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.7rem;
+  background:color-mix(in srgb,var(--k) 22%,transparent)}
+.tag{position:absolute;top:18px;right:18px;font-size:.7rem;padding:3px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--k) 20%,transparent);color:var(--k);font-weight:800}
+.card h3{margin:4px 0 0;font-size:1.18rem}
+.card p{margin:0;color:var(--muted);flex:1;font-size:.96rem}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.meta span{font-size:.8rem;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--text)}
+.card a{color:var(--k);font-weight:800;text-decoration:none}
+.card a:hover{text-decoration:underline}
+
+.links{display:flex;gap:16px;flex-wrap:wrap}
+.links a.sec{color:var(--muted);font-weight:600}
+.prereq{margin:18px 0 0;padding:14px 18px;border-radius:14px;border:1px dashed var(--border);color:var(--muted)}
+.prereq strong{color:var(--text)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:20px;border:1px solid var(--border);background:var(--card);border-radius:16px;color:var(--muted)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;margin-bottom:10px;
+  border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c3));color:#fff;font-weight:900}
+.steps strong{color:var(--text)}
+footer{padding:50px 0 56px;color:var(--muted);text-align:center;font-size:.92rem}
+footer a{color:var(--c1);text-decoration:none}
+@media (max-width:520px){.row{grid-template-columns:110px 1fr 36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <strong>cyclope205</strong>
+    <div><a href="#integrations">Intégrations</a><a href="#installer">Installer</a><a href="#stats">Statistiques</a><a href="https://github.com/cyclope205">GitHub</a></div>
+  </nav>
+
+  <section class="hero">
+    <span class="badge">✓ Dans la bibliothèque officielle HACS</span>
+    <h1>Mes intégrations<br>Home Assistant</h1>
+    <p class="lead">Six intégrations open source, simples à installer depuis HACS : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.</p>
+  </section>
+
+  <section id="integrations">
+    <h2>Mes intégrations</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="installer">
+    <h2>Installer en quelques clics</h2>
+    <ol class="steps">
+      <li><strong>Ouvre HACS</strong><br>dans le menu de gauche de Home Assistant.</li>
+      <li><strong>Recherche</strong><br>le nom de l'intégration : plus besoin de dépôt personnalisé.</li>
+      <li><strong>Télécharge</strong><br>puis redémarre Home Assistant.</li>
+      <li><strong>Ajoute l'intégration</strong><br>dans Paramètres → Appareils et services.</li>
+    </ol>
+    <p class="prereq"><strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.</p>
+  </section>
+
+  <section id="stats">
+    <div class="stats">
+      <div class="stat" style="--k:var(--c1)"><b id="s-int">6</b><span>intégrations</span></div>
+      <div class="stat" style="--k:var(--c4)"><b id="s-stars">27</b><span>étoiles GitHub</span></div>
+      <div class="stat" style="--k:var(--c5)"><b id="s-dl">4295</b><span>téléchargements (toutes versions)</span></div>
+      <div class="stat" style="--k:var(--c3)"><b id="s-forks">3</b><span>forks</span></div>
+    </div>
+    <p class="asof" id="asof">Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).</p>
+
+    <h2>Téléchargements par intégration</h2>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <footer>
+    <p>Un bug ou une idée ? Ouvre une issue sur le dépôt concerné ·
+    <a href="https://github.com/cyclope205">github.com/cyclope205</a></p>
+  </footer>
+</div>
+
+<script>
+// Données de secours (relevées le 9 déc. 2026). La page les remplace par les valeurs en direct si les API répondent.
+var REPOS = [
+  {repo:"recettes-express",       id:1363847278, name:"Recettes Express",       ico:"🍳", k:"var(--c4)", stars:5,  forks:0, dl:311,  ver:"v1.12.24",
+   desc:"Suggestions de recettes à partir des aliments du frigo et du garde-manger (ajout par photo + IA), avec déduction du stock."},
+  {repo:"suivi-stock-pellet",     id:1354620956, name:"Suivi stock pellet",     ico:"🔥", k:"var(--c6)", stars:7,  forks:0, dl:2003,  ver:"v1.13.24",
+   desc:"Suivi du stock, de la consommation et des achats de granulés de bois pour Home Assistant, avec carte Lovelace intégrée."},
+  {repo:"programme-tnt-fr",       id:1343161918, name:"Programme TNT FR",       ico:"📺", k:"var(--c1)", stars:10, forks:2, dl:1488,  ver:"v3.0.16",
+   desc:"Intégration Home Assistant + carte Lovelace pour le programme TV des chaînes TNT françaises."},
+  {repo:"sidebar-shortcuts",      id:1439232192, name:"Sidebar Shortcuts",      ico:"🧭", k:"var(--c5)", stars:1,  forks:0, dl:184,  ver:"v1.3.3",
+   desc:"Ajoutez des raccourcis vers n'importe quelle page dans le menu latéral de Home Assistant, sans YAML ni redémarrage."},
+  {repo:"anniversary-celebration",id:1455782901, name:"Anniversary Celebration",ico:"🎂", k:"var(--c3)", stars:0,  forks:0, dl:48,  ver:"v1.3.0",
+   desc:"Anniversaires des vivants et souvenirs des personnes décédées, avec une carte qui se construit automatiquement et des notifications fiables, à condition que Home Assistant soit en ligne."},
+  {repo:"changelog-traduction",   id:1342747213, name:"Changelog Traduction",   ico:"🌍", k:"var(--c2)", stars:4,  forks:1, dl:261, ver:"v2.1.19",
+   desc:"Traduit les notes de version des mises à jour disponibles (HACS, modules complémentaires, HA Core) avec ton entité AI Task."}
+];
+
+function render(){
+  var grid = document.getElementById('grid'), chart = document.getElementById('chart');
+  grid.innerHTML = ''; chart.innerHTML = '';
+  var max = Math.max.apply(null, REPOS.map(function(r){return r.dl})) || 1;
+  REPOS.forEach(function(r){
+    var a = document.createElement('article'); a.className = 'card'; a.style.setProperty('--k', r.k);
+    a.innerHTML = '<span class="tag">HACS</span><div class="ico">'+r.ico+'</div><h3>'+r.name+'</h3><p>'+r.desc+'</p>'
+      + '<div class="meta"><span>⭐ '+r.stars+'</span><span>⬇ '+r.dl+'</span><span>'+r.ver+'</span></div>'
+      + '<div class="links"><a href="https://github.com/cyclope205/'+r.repo+'">Voir le dépôt →</a>'
+      + '<a class="sec" href="https://github.com/cyclope205/'+r.repo+'/issues">Signaler un bug</a>'
+      + '<a class="sec" href="https://github.com/cyclope205/'+r.repo+'/releases">Versions</a></div>';
+    grid.appendChild(a);
+    var row = document.createElement('div'); row.className = 'row'; row.style.setProperty('--k', r.k);
+    row.innerHTML = '<span class="name">'+r.name+'</span><div class="track"><div class="bar" data-w="'+Math.max(r.dl/max*100,3)+'"></div></div><b>'+r.dl+'</b>';
+    chart.appendChild(row);
+  });
+  requestAnimationFrame(function(){ setTimeout(function(){
+    document.querySelectorAll('.bar').forEach(function(b){ b.style.width = b.dataset.w + '%'; });
+  }, 60); });
+  var sum = function(k){ return REPOS.reduce(function(t,r){return t + r[k]}, 0); };
+  document.getElementById('s-stars').textContent = sum('stars');
+  document.getElementById('s-dl').textContent = sum('dl');
+  document.getElementById('s-forks').textContent = sum('forks');
+}
+render();
+
+// Mise à jour en direct (silencieuse en cas d'échec : les valeurs de secours restent affichées)
+function sumDownloads(repo){
+  var total = 0;
+  function page(n){
+    return fetch('https://api.github.com/repos/cyclope205/'+repo+'/releases?per_page=100&page='+n)
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(rel){
+        rel.forEach(function(e){ e.assets.forEach(function(a){ total += a.download_count; }); });
+        return rel.length === 100 ? page(n+1) : total;
+      });
+  }
+  return page(1);
+}
+fetch('https://api.github.com/users/cyclope205/repos?per_page=100').then(function(r){return r.json()}).then(function(gh){
+  return Promise.all(REPOS.map(function(r){
+    var g = gh.find(function(x){return x.name === r.repo});
+    if (g){ r.stars = g.stargazers_count; r.forks = g.forks_count; }
+    return sumDownloads(r.repo).then(function(t){ r.dl = t; });
+  }));
+}).then(function(){
+  render();
+  document.getElementById('asof').textContent = 'Chiffres en direct (GitHub), mis à jour à chaque visite. Téléchargements = toutes les versions publiées.';
+}).catch(function(){});
+</script>
+</body>
+</html>
