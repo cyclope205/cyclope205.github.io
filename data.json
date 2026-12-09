@@ -4,38 +4,44 @@
   "recettes-express": {
    "stars": 5,
    "forks": 0,
-   "dl": 311,
-   "ver": "v1.12.24"
+   "dl": 312,
+   "ver": "v1.12.24",
+   "date": "2026-12-07"
   },
   "suivi-stock-pellet": {
    "stars": 7,
    "forks": 0,
-   "dl": 2003,
-   "ver": "v1.13.24"
+   "dl": 2004,
+   "ver": "v1.13.24",
+   "date": "2026-12-07"
   },
   "programme-tnt-fr": {
    "stars": 10,
    "forks": 2,
-   "dl": 1489,
-   "ver": "v3.0.16"
+   "dl": 1490,
+   "ver": "v3.0.16",
+   "date": "2026-12-07"
   },
   "sidebar-shortcuts": {
    "stars": 1,
    "forks": 0,
-   "dl": 184,
-   "ver": "v1.3.3"
+   "dl": 185,
+   "ver": "v1.3.3",
+   "date": "2026-12-08"
   },
   "anniversary-celebration": {
    "stars": 0,
    "forks": 0,
    "dl": 48,
-   "ver": "v1.3.0"
+   "ver": "v1.3.0",
+   "date": "2026-12-07"
   },
   "changelog-traduction": {
    "stars": 4,
    "forks": 1,
    "dl": 261,
-   "ver": "v2.1.19"
+   "ver": "v2.1.19",
+   "date": "2026-10-28"
   }
  }
 }
