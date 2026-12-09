@@ -60,6 +60,9 @@ h2{font-size:1.65rem;margin:58px 0 20px}
 .card{position:relative;padding:22px;border:1px solid var(--border);background:var(--card);border-radius:18px;
   display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--k)}
+.shot{display:block;margin:-22px -22px 6px;height:230px;overflow:hidden;background:#0b0f26;border-bottom:1px solid var(--border)}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.card.has-shot .tag{background:rgba(8,11,26,.82)}
 .card:hover{transform:translateY(-5px);border-color:var(--k);box-shadow:0 14px 34px -14px var(--k)}
 .ico{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.7rem;
   background:color-mix(in srgb,var(--k) 22%,transparent)}
@@ -76,6 +79,13 @@ h2{font-size:1.65rem;margin:58px 0 20px}
 .card a.hacs{padding:8px 16px;border-radius:10px;background:var(--k);color:#06081a;font-weight:900}
 .card a.hacs:hover{text-decoration:none;filter:brightness(1.1)}
 .links a.sec{color:var(--muted);font-weight:600}
+.upd{display:grid;gap:10px}
+.upd a{display:grid;grid-template-columns:46px 1fr auto;gap:6px 14px;align-items:center;padding:14px 18px;border:1px solid var(--border);background:var(--card);border-radius:14px;text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+.upd a:hover{border-color:var(--k);transform:translateX(3px)}
+.u-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--k) 22%,transparent)}
+.u-name{font-weight:800}
+.u-meta{display:block;color:var(--muted);font-size:.85rem;font-weight:400}
+.u-ver{font-size:.82rem;font-weight:800;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--k) 20%,transparent);color:var(--k)}
 .prereq{margin:18px 0 0;padding:14px 18px;border-radius:14px;border:1px dashed var(--border);color:var(--muted)}
 .prereq strong{color:var(--text)}
 .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;padding:0;list-style:none}
@@ -92,7 +102,7 @@ footer a{color:var(--c1);text-decoration:none}
 <div class="wrap">
   <nav>
     <strong>cyclope205</strong>
-    <div><a href="#integrations" data-i18n="nav_int">Intégrations</a><a href="#installer" data-i18n="nav_inst">Installer</a><a href="#stats" data-i18n="nav_stats">Statistiques</a><a href="https://github.com/cyclope205">GitHub</a>
+    <div><a href="#integrations" data-i18n="nav_int">Intégrations</a><a href="#updates" data-i18n="nav_upd">Mises à jour</a><a href="#stats" data-i18n="nav_stats">Statistiques</a><a href="https://github.com/cyclope205">GitHub</a>
       <span class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span></div>
   </nav>
 
@@ -107,15 +117,11 @@ footer a{color:var(--c1);text-decoration:none}
     <div class="grid" id="grid"></div>
   </section>
 
-  <section id="installer">
-    <h2 data-i18n="h2_inst">Installer en quelques clics</h2>
-    <ol class="steps">
-      <li data-i18n="st1" data-html><strong>Ouvre HACS</strong><br>dans le menu de gauche de Home Assistant.</li>
-      <li data-i18n="st2" data-html><strong>Recherche</strong><br>le nom de l'intégration : plus besoin de dépôt personnalisé. Ou clique « Installer dans HACS » sur une carte.</li>
-      <li data-i18n="st3" data-html><strong>Télécharge</strong><br>puis redémarre Home Assistant.</li>
-      <li data-i18n="st4" data-html><strong>Ajoute l'intégration</strong><br>dans Paramètres → Appareils et services.</li>
-    </ol>
-    <p class="prereq" data-i18n="prereq" data-html><strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.</p>
+  <p class="prereq" data-i18n="prereq" data-html><strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.</p>
+
+  <section id="updates">
+    <h2 data-i18n="h2_upd">Dernières mises à jour</h2>
+    <div class="upd" id="upd"></div>
   </section>
 
   <section id="stats">
@@ -140,59 +146,51 @@ footer a{color:var(--c1);text-decoration:none}
 <script>
 // Données de secours (relevées le 9 déc. 2026). La page les remplace par les valeurs en direct si les API répondent.
 var REPOS = [
-  {repo:"recettes-express",       id:1363847278, name:"Recettes Express",       ico:"🍳", k:"var(--c4)", stars:5,  forks:0, dl:311,  ver:"v1.12.24",
+  {repo:"recettes-express", date:"2026-12-07",       id:1363847278, name:"Recettes Express",       ico:"🍳", k:"var(--c4)", stars:5,  forks:0, dl:311,  ver:"v1.12.24",
    desc:{fr:"Suggestions de recettes à partir des aliments du frigo et du garde-manger (ajout par photo + IA), avec déduction du stock.",
          en:"Recipe suggestions based on what is in your fridge and pantry (add items by photo + AI), with automatic stock deduction."}},
-  {repo:"suivi-stock-pellet",     id:1354620956, name:"Suivi stock pellet",     ico:"🔥", k:"var(--c6)", stars:7,  forks:0, dl:2003,  ver:"v1.13.24",
+  {repo:"suivi-stock-pellet", shot:"suivi-pellet.webp", date:"2026-12-07",     id:1354620956, name:"Suivi stock pellet",     ico:"🔥", k:"var(--c6)", stars:7,  forks:0, dl:2003,  ver:"v1.13.24",
    desc:{fr:"Suivi du stock, de la consommation et des achats de granulés de bois pour Home Assistant, avec carte Lovelace intégrée.",
          en:"Track wood pellet stock, consumption and purchases in Home Assistant, with a built-in Lovelace card."}},
-  {repo:"programme-tnt-fr",       id:1343161918, name:"Programme TNT FR",       ico:"📺", k:"var(--c1)", stars:10, forks:2, dl:1488,  ver:"v3.0.16",
+  {repo:"programme-tnt-fr", shot:"tnt-programme.webp", date:"2026-12-07",       id:1343161918, name:"Programme TNT FR",       ico:"📺", k:"var(--c1)", stars:10, forks:2, dl:1488,  ver:"v3.0.16",
    desc:{fr:"Intégration Home Assistant + carte Lovelace pour le programme TV des chaînes TNT françaises.",
          en:"Home Assistant integration + Lovelace card for the French digital TV (TNT) channel schedule."}},
-  {repo:"sidebar-shortcuts",      id:1439232192, name:"Sidebar Shortcuts",      ico:"🧭", k:"var(--c5)", stars:1,  forks:0, dl:184,  ver:"v1.3.3",
+  {repo:"sidebar-shortcuts", date:"2026-12-08",      id:1439232192, name:"Sidebar Shortcuts",      ico:"🧭", k:"var(--c5)", stars:1,  forks:0, dl:184,  ver:"v1.3.3",
    desc:{fr:"Ajoutez des raccourcis vers n'importe quelle page dans le menu latéral de Home Assistant, sans YAML ni redémarrage.",
          en:"Add shortcuts to any page in the Home Assistant sidebar, with no YAML and no restart."}},
-  {repo:"anniversary-celebration",id:1455782901, name:"Anniversary Celebration",ico:"🎂", k:"var(--c3)", stars:0,  forks:0, dl:48,  ver:"v1.3.0",
+  {repo:"anniversary-celebration", date:"2026-12-07",id:1455782901, name:"Anniversary Celebration",ico:"🎂", k:"var(--c3)", stars:0,  forks:0, dl:48,  ver:"v1.3.0",
    desc:{fr:"Anniversaires des vivants et souvenirs des personnes décédées, avec une carte qui se construit automatiquement et des notifications fiables, à condition que Home Assistant soit en ligne.",
          en:"Birthdays of the living and remembrance of loved ones who have passed, with a card that builds itself and reliable notifications, as long as Home Assistant is online."}},
-  {repo:"changelog-traduction",   id:1342747213, name:"Changelog Traduction",   ico:"🌍", k:"var(--c2)", stars:4,  forks:1, dl:261, ver:"v2.1.19",
+  {repo:"changelog-traduction", date:"2026-10-28",   id:1342747213, name:"Changelog Traduction",   ico:"🌍", k:"var(--c2)", stars:4,  forks:1, dl:261, ver:"v2.1.19",
    desc:{fr:"Traduit les notes de version des mises à jour disponibles (HACS, modules complémentaires, HA Core) avec ton entité AI Task.",
          en:"Translates the release notes of available updates (HACS, add-ons, HA Core) using your AI Task entity."}}
 ];
 
 var I18N = {
-  fr:{nav_int:"Intégrations",nav_inst:"Installer",nav_stats:"Statistiques",
+  fr:{nav_int:"Intégrations",nav_upd:"Mises à jour",nav_stats:"Statistiques",
     badge:"✓ Dans la bibliothèque officielle HACS",
     h1:"Mes intégrations<br>Home Assistant",
     lead:"Six intégrations open source, simples à installer depuis HACS : cuisine, chauffage au granulé, télé, interface, souvenirs et mises à jour.",
-    h2_int:"Mes intégrations",h2_inst:"Installer en quelques clics",
-    st1:"<strong>Ouvre HACS</strong><br>dans le menu de gauche de Home Assistant.",
-    st2:"<strong>Recherche</strong><br>le nom de l'intégration : plus besoin de dépôt personnalisé. Ou clique « Installer dans HACS » sur une carte.",
-    st3:"<strong>Télécharge</strong><br>puis redémarre Home Assistant.",
-    st4:"<strong>Ajoute l'intégration</strong><br>dans Paramètres → Appareils et services.",
+    h2_int:"Mes intégrations",h2_upd:"Dernières mises à jour",notes:"Notes de version",today:"aujourd'hui",yest:"hier",ago:function(n){return "il y a "+n+" jours"},
     prereq:"<strong>Prérequis :</strong> HACS doit être installé dans ton Home Assistant.",
     l_int:"intégrations",l_stars:"étoiles GitHub",l_dl:"téléchargements (toutes versions)",l_forks:"forks",
     h2_dl:"Téléchargements par intégration",
     foot:"Un bug ou une idée ? Ouvre une issue sur le dépôt concerné",
-    install:"Installer dans HACS",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
+    install:"Installer dans HACS",shotalt:"Capture d'écran de",repo:"Voir le dépôt →",bug:"Signaler un bug",rel:"Versions",
     asof_fb:"Chiffres relevés le 9 décembre 2026 (téléchargements = toutes les versions publiées).",
     asof_data:function(d){return "Chiffres du "+d+", actualisés chaque jour. Téléchargements = toutes les versions publiées."},
     asof_live:"Chiffres en direct (GitHub). Téléchargements = toutes les versions publiées.",
     locale:"fr-FR"},
-  en:{nav_int:"Integrations",nav_inst:"Install",nav_stats:"Statistics",
+  en:{nav_int:"Integrations",nav_upd:"Updates",nav_stats:"Statistics",
     badge:"✓ In the official HACS library",
     h1:"My Home Assistant<br>integrations",
     lead:"Six open-source integrations, easy to install from HACS: cooking, pellet heating, TV, interface, memories and updates.",
-    h2_int:"My integrations",h2_inst:"Install in a few clicks",
-    st1:"<strong>Open HACS</strong><br>from the left menu of Home Assistant.",
-    st2:"<strong>Search</strong><br>for the integration name: no custom repository needed. Or click “Install in HACS” on a card.",
-    st3:"<strong>Download</strong><br>then restart Home Assistant.",
-    st4:"<strong>Add the integration</strong><br>in Settings → Devices &amp; services.",
+    h2_int:"My integrations",h2_upd:"Latest updates",notes:"Release notes",today:"today",yest:"yesterday",ago:function(n){return n+" days ago"},
     prereq:"<strong>Prerequisite:</strong> HACS must be installed in your Home Assistant.",
     l_int:"integrations",l_stars:"GitHub stars",l_dl:"downloads (all versions)",l_forks:"forks",
     h2_dl:"Downloads per integration",
     foot:"A bug or an idea? Open an issue on the relevant repository",
-    install:"Install in HACS",repo:"View repository →",bug:"Report a bug",rel:"Releases",
+    install:"Install in HACS",shotalt:"Screenshot of",repo:"View repository →",bug:"Report a bug",rel:"Releases",
     asof_fb:"Figures as of 9 December 2026 (downloads = all published releases).",
     asof_data:function(d){return "Figures from "+d+", refreshed daily. Downloads = all published releases."},
     asof_live:"Live figures (GitHub). Downloads = all published releases.",
@@ -226,8 +224,9 @@ function render(){
   grid.innerHTML = ''; chart.innerHTML = '';
   var max = Math.max.apply(null, REPOS.map(function(r){return r.dl})) || 1;
   REPOS.forEach(function(r){
-    var a = document.createElement('article'); a.className = 'card'; a.style.setProperty('--k', r.k);
-    a.innerHTML = '<span class="tag">HACS</span><div class="ico">'+r.ico+'</div><h3>'+r.name+'</h3><p>'+r.desc[lang]+'</p>'
+    var a = document.createElement('article'); a.className = 'card' + (r.shot ? ' has-shot' : ''); a.style.setProperty('--k', r.k);
+    var shot = r.shot ? '<div class="shot"><img src="'+r.shot+'" alt="'+t.shotalt+' '+r.name+'" decoding="async" width="368" height="302"></div>' : '';
+    a.innerHTML = shot + '<span class="tag">HACS</span><div class="ico">'+r.ico+'</div><h3>'+r.name+'</h3><p>'+r.desc[lang]+'</p>'
       + '<div class="meta"><span>⭐ '+r.stars+'</span><span>⬇ '+r.dl+'</span><span>'+r.ver+'</span></div>'
       + '<div class="links"><a class="hacs" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&repository='+r.repo+'">'+t.install+'</a>'
       + '<a href="https://github.com/cyclope205/'+r.repo+'">'+t.repo+'</a>'
@@ -245,6 +244,16 @@ function render(){
   document.getElementById('s-stars').textContent = sum('stars');
   document.getElementById('s-dl').textContent = sum('dl');
   document.getElementById('s-forks').textContent = sum('forks');
+  var upd = document.getElementById('upd'); upd.innerHTML = '';
+  var now = new Date(); now.setHours(12,0,0,0);
+  REPOS.filter(function(r){return r.date}).sort(function(a,b){return a.date < b.date ? 1 : a.date > b.date ? -1 : 0}).forEach(function(r){
+    var d = new Date(r.date+'T12:00:00'), n = Math.round((now - d)/86400000);
+    var rel = n <= 0 ? t.today : n === 1 ? t.yest : t.ago(n);
+    var a = document.createElement('a'); a.style.setProperty('--k', r.k);
+    a.href = 'https://github.com/cyclope205/'+r.repo+'/releases/tag/'+r.ver;
+    a.innerHTML = '<span class="u-ico">'+r.ico+'</span><span class="u-name">'+r.name+'<span class="u-meta">'+d.toLocaleDateString(t.locale,{day:'numeric',month:'long',year:'numeric'})+' · '+rel+' · '+t.notes+' →</span></span><span class="u-ver">'+r.ver+'</span>';
+    upd.appendChild(a);
+  });
 }
 applyLang();
 
@@ -274,7 +283,7 @@ fetch('data.json',{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Erro
   var ok = false;
   REPOS.forEach(function(r){
     var x = d.repos && d.repos[r.repo];
-    if (x){ r.stars = x.stars; r.forks = x.forks; r.dl = x.dl; if (x.ver) r.ver = x.ver; ok = true; }
+    if (x){ r.stars = x.stars; r.forks = x.forks; r.dl = x.dl; if (x.ver) r.ver = x.ver; if (x.date) r.date = x.date; ok = true; }
   });
   if (!ok) throw new Error('empty');
   asofState = {k:'data', d:d.updated}; render(); setAsof();
