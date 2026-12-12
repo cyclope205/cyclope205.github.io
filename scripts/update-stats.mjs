@@ -3,7 +3,7 @@
 import { writeFileSync } from 'node:fs';
 
 const OWNER = 'cyclope205';
-const REPOS = ['recettes-express','suivi-stock-pellet','programme-tnt-fr','sidebar-shortcuts','anniversary-celebration','changelog-traduction'];
+const REPOS = ['recettes-express','suivi-stock-pellet','programme-tnt-fr','sidebar-shortcuts','anniversary-celebration','changelog-traduction','suivi-conso-eau'];
 const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
 if (process.env.GITHUB_TOKEN) headers.Authorization = 'Bearer ' + process.env.GITHUB_TOKEN;
 

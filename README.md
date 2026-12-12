@@ -2,7 +2,7 @@
 
 Site : **https://cyclope205.github.io**
 
-Six intégrations open source pour Home Assistant, toutes disponibles dans la bibliothèque officielle HACS : il suffit de les rechercher dans HACS, sans ajouter de dépôt personnalisé.
+Sept intégrations open source pour Home Assistant. Six sont disponibles dans la bibliothèque officielle HACS : il suffit de les rechercher dans HACS. **Suivi Conso Eau** s'installe en ajoutant le dépôt comme dépôt personnalisé dans HACS.
 
 | Intégration | Description |
 |---|---|
@@ -12,6 +12,7 @@ Six intégrations open source pour Home Assistant, toutes disponibles dans la bi
 | [Sidebar Shortcuts](https://github.com/cyclope205/sidebar-shortcuts) | Raccourcis vers n'importe quelle page dans le menu latéral, sans YAML ni redémarrage. |
 | [Anniversary Celebration](https://github.com/cyclope205/anniversary-celebration) | Anniversaires des vivants et souvenirs des personnes décédées, avec carte et notifications. |
 | [Changelog Traduction](https://github.com/cyclope205/changelog-traduction) | Traduction des notes de version des mises à jour disponibles (HACS, modules complémentaires, HA Core). |
+| [Suivi Conso Eau](https://github.com/cyclope205/suivi-conso-eau) | Suivi du volume, du coût TTC et du prix au m³ de l'eau à partir des factures papier (photo lue par IA ou import CSV), avec carte Lovelace intégrée. |
 
 ## Installation
 

@@ -23,14 +23,14 @@
   --bg:#0a0e1f;--bg2:#101734;--text:#eef1ff;--muted:#a3adcf;--faint:#7d88ad;
   --glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.22);
   --shadow:0 10px 30px rgba(0,0,0,.28);--accent:#7aa2ff;--ok:#3ddc97;--bad:#ff6b6b;--onaccent:#0a0e1f;
-  --k1:#e0559a;--k2:#8a6cf0;--k3:#1fb5d6;--k4:#e8a41f;--k5:#f0713d;--k6:#2fbf86;
+  --k1:#e0559a;--k2:#8a6cf0;--k3:#1fb5d6;--k4:#e8a41f;--k5:#f0713d;--k6:#2fbf86;--k7:#3b82f6;
   --r:18px;color-scheme:dark;
 }
 html[data-theme="light"]{
   --bg:#f3f6ff;--bg2:#e3e9fb;--text:#0e1430;--muted:#4b5679;--faint:#66719a;
   --glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.92);--line:rgba(14,20,48,.12);--line2:rgba(14,20,48,.24);
   --shadow:0 10px 28px rgba(40,56,110,.12);--accent:#3f5fd0;--ok:#0d8a5c;--bad:#c0392b;--onaccent:#fff;
-  --k1:#be185d;--k2:#6d28d9;--k3:#0e7490;--k4:#b45309;--k5:#c2410c;--k6:#047857;color-scheme:light;
+  --k1:#be185d;--k2:#6d28d9;--k3:#0e7490;--k4:#b45309;--k5:#c2410c;--k6:#047857;--k7:#1d4ed8;color-scheme:light;
 }
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:84px}
@@ -184,7 +184,7 @@ footer a{color:var(--accent)}
   <section id="stats">
     <h2 data-i18n="h2_stats">Statistiques GitHub</h2>
     <div class="stats">
-      <div class="stat"><b id="s-int">6</b><span data-i18n="l_int">intégrations</span></div>
+      <div class="stat"><b id="s-int">7</b><span data-i18n="l_int">intégrations</span></div>
       <div class="stat"><b id="s-stars">27</b><span data-i18n="l_stars">étoiles GitHub</span></div>
       <div class="stat"><b id="s-dl">4295</b><span data-i18n="l_dl">téléchargements (toutes versions)</span></div>
       <div class="stat"><b id="s-forks">3</b><span data-i18n="l_forks">forks</span></div>
@@ -217,11 +217,14 @@ var REPOS = [
          en:"Track wood pellet stock, consumption and purchases in Home Assistant, with a built-in Lovelace card."}},
   {repo:"sidebar-shortcuts",name:"Sidebar Shortcuts",ico:"🧭",k:"var(--k6)",cat:"tools",stars:1,forks:0,dl:184,ver:"v1.3.3",date:"2026-12-08",
    desc:{fr:"Ajoutez des raccourcis vers n'importe quelle page dans le menu latéral de Home Assistant, sans YAML ni redémarrage.",
-         en:"Add shortcuts to any page in the Home Assistant sidebar, with no YAML and no restart."}}
+         en:"Add shortcuts to any page in the Home Assistant sidebar, with no YAML and no restart."},
+  {repo:"suivi-conso-eau",name:"Suivi Conso Eau",ico:"💧",k:"var(--k7)",cat:"energy",stars:0,forks:0,dl:0,ver:"v0.20.1",date:"2026-12-12",
+   desc:{fr:"Suivi du volume, du coût TTC et du prix au m³ de l'eau à partir des factures papier (photo lue par IA ou import CSV), avec carte Lovelace intégrée. Installation via HACS comme dépôt personnalisé.",
+         en:"Track water volume, total cost and price per m³ from paper invoices (photo read by AI or CSV import), with a built-in Lovelace card. Install through HACS as a custom repository."}}
 ];
 
 var CHECKED = '2026-12-09';
-var SHOTS = {"programme-tnt-fr":"tnt-programme.webp","suivi-stock-pellet":"suivi-pellet.webp","changelog-traduction":"changelog-traduction.webp","sidebar-shortcuts":"sidebar-shortcuts.webp","recettes-express":"recettes-express.webp","anniversary-celebration":"anniversary-celebration.webp"};
+var SHOTS = {"programme-tnt-fr":"tnt-programme.webp","suivi-stock-pellet":"suivi-pellet.webp","changelog-traduction":"changelog-traduction.webp","sidebar-shortcuts":"sidebar-shortcuts.webp","recettes-express":"recettes-express.webp","anniversary-celebration":"anniversary-celebration.webp","suivi-conso-eau":"suivi-conso-eau.webp"};
 // Relevé du 9 déc. 2026 : 3 dernières versions et derniers workflows (affichés avec leur date, pas en temps réel).
 var EXTRA = {
  "anniversary-celebration":{docs:true,pushed:"2026-12-08",rel:[["v1.3.0","2026-12-07"],["v1.2.16","2026-12-03"],["v1.2.15","2026-12-01"]],ci:[["Tests","success","2026-12-08"],["Lint","success","2026-12-08"],["Validate","success","2026-12-08"]]},
@@ -229,6 +232,7 @@ var EXTRA = {
  "programme-tnt-fr":{docs:true,pushed:"2026-12-08",rel:[["v3.0.16","2026-12-07"],["v3.0.15","2026-12-07"],["v3.0.14","2026-11-09"]],ci:[["Validate","success","2026-12-09"],["Hassfest","success","2026-12-09"],["Tests","success","2026-12-08"]]},
  "recettes-express":{docs:true,pushed:"2026-12-08",rel:[["v1.12.24","2026-12-07"],["v1.12.23","2026-12-06"],["v1.12.22","2026-11-24"]],ci:[["Validate","success","2026-12-09"],["Lint","success","2026-12-08"],["Tests","success","2026-12-08"]]},
  "suivi-stock-pellet":{docs:true,pushed:"2026-12-08",rel:[["v1.13.24","2026-12-07"],["v1.13.23","2026-12-07"],["v1.13.22","2026-12-07"]],ci:[["Validate","success","2026-12-09"],["Tests","success","2026-12-08"],["Validate","success","2026-12-08"]]},
+ "suivi-conso-eau":{docs:true,pushed:"2026-12-12",rel:[["v0.20.1","2026-12-12"]],ci:[["Tests","success","2026-12-12"],["Lint","success","2026-12-12"],["Validate","success","2026-12-12"]]},
  "sidebar-shortcuts":{docs:false,pushed:"2026-12-08",rel:[["v1.3.3","2026-12-08"],["v1.3.2","2026-12-07"],["v1.3.1","2026-12-06"]],ci:[["Validate","success","2026-12-09"],["Release zip","success","2026-12-08"],["Validate","success","2026-12-08"]]}
 };
 REPOS.forEach(function(r){ var e = EXTRA[r.repo]; for (var k in e) r[k] = e[k]; if (SHOTS[r.repo]) r.shot = SHOTS[r.repo]; });
