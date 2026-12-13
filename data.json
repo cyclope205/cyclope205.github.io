@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "repos": {
   "recettes-express": {
    "stars": 5,
@@ -25,17 +25,17 @@
     [
      "Validate",
      "success",
+     "2026-12-13"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-12"
     ],
     [
      "Validate",
      "success",
      "2026-12-11"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-10"
     ]
    ],
    "pushed": "2026-12-08"
@@ -43,7 +43,7 @@
   "suivi-stock-pellet": {
    "stars": 8,
    "forks": 0,
-   "dl": 2036,
+   "dl": 2040,
    "ver": "v1.13.24",
    "date": "2026-12-07",
    "rel": [
@@ -64,17 +64,17 @@
     [
      "Validate",
      "success",
+     "2026-12-13"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-12"
     ],
     [
      "Validate",
      "success",
      "2026-12-11"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-10"
     ]
    ],
    "pushed": "2026-12-08"
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 10,
    "forks": 2,
-   "dl": 1552,
+   "dl": 1566,
    "ver": "v3.0.16",
    "date": "2026-12-07",
    "rel": [
@@ -103,17 +103,17 @@
     [
      "Validate",
      "success",
-     "2026-12-12"
+     "2026-12-13"
     ],
     [
      "Hassfest",
      "success",
-     "2026-12-12"
+     "2026-12-13"
     ],
     [
      "Validate",
      "success",
-     "2026-12-11"
+     "2026-12-12"
     ]
    ],
    "pushed": "2026-12-08"
@@ -121,7 +121,7 @@
   "sidebar-shortcuts": {
    "stars": 1,
    "forks": 0,
-   "dl": 209,
+   "dl": 210,
    "ver": "v1.3.3",
    "date": "2026-12-08",
    "rel": [
@@ -142,17 +142,17 @@
     [
      "Validate",
      "success",
+     "2026-12-13"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-12"
     ],
     [
      "Validate",
      "success",
      "2026-12-11"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-10"
     ]
    ],
    "pushed": "2026-12-08"
@@ -179,17 +179,17 @@
    ],
    "ci": [
     [
+     "Validate",
+     "success",
+     "2026-12-13"
+    ],
+    [
      "Lint",
      "success",
      "2026-12-08"
     ],
     [
      "Validate",
-     "success",
-     "2026-12-08"
-    ],
-    [
-     "Tests",
      "success",
      "2026-12-08"
     ]
@@ -220,17 +220,17 @@
     [
      "Validate",
      "success",
-     "2026-12-12"
+     "2026-12-13"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-12"
+     "2026-12-13"
     ],
     [
      "Validate",
      "success",
-     "2026-12-11"
+     "2026-12-12"
     ]
    ],
    "pushed": "2026-11-30"
@@ -238,7 +238,7 @@
   "suivi-conso-eau": {
    "stars": 0,
    "forks": 0,
-   "dl": 4,
+   "dl": 6,
    "ver": "v0.20.3",
    "date": "2026-12-12",
    "rel": [
@@ -257,17 +257,17 @@
    ],
    "ci": [
     [
-     "Release zip",
+     "Validate",
+     "success",
+     "2026-12-13"
+    ],
+    [
+     "Lint",
      "success",
      "2026-12-12"
     ],
     [
      "Validate",
-     "success",
-     "2026-12-12"
-    ],
-    [
-     "Tests",
      "success",
      "2026-12-12"
     ]
