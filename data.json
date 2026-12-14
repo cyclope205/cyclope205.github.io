@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "repos": {
   "recettes-express": {
    "stars": 5,
    "forks": 0,
-   "dl": 318,
+   "dl": 321,
    "ver": "v1.12.24",
    "date": "2026-12-07",
    "rel": [
@@ -25,17 +25,17 @@
     [
      "Validate",
      "success",
+     "2026-12-14"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-13"
     ],
     [
      "Validate",
      "success",
      "2026-12-12"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-11"
     ]
    ],
    "pushed": "2026-12-08"
@@ -43,7 +43,7 @@
   "suivi-stock-pellet": {
    "stars": 8,
    "forks": 0,
-   "dl": 2040,
+   "dl": 2065,
    "ver": "v1.13.24",
    "date": "2026-12-07",
    "rel": [
@@ -64,17 +64,17 @@
     [
      "Validate",
      "success",
+     "2026-12-14"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-13"
     ],
     [
      "Validate",
      "success",
      "2026-12-12"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-11"
     ]
    ],
    "pushed": "2026-12-08"
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 10,
    "forks": 2,
-   "dl": 1566,
+   "dl": 1579,
    "ver": "v3.0.16",
    "date": "2026-12-07",
    "rel": [
@@ -103,17 +103,17 @@
     [
      "Validate",
      "success",
-     "2026-12-13"
+     "2026-12-14"
     ],
     [
      "Hassfest",
      "success",
-     "2026-12-13"
+     "2026-12-14"
     ],
     [
      "Validate",
      "success",
-     "2026-12-12"
+     "2026-12-13"
     ]
    ],
    "pushed": "2026-12-08"
@@ -121,7 +121,7 @@
   "sidebar-shortcuts": {
    "stars": 1,
    "forks": 0,
-   "dl": 210,
+   "dl": 217,
    "ver": "v1.3.3",
    "date": "2026-12-08",
    "rel": [
@@ -142,17 +142,17 @@
     [
      "Validate",
      "success",
+     "2026-12-14"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-13"
     ],
     [
      "Validate",
      "success",
      "2026-12-12"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-11"
     ]
    ],
    "pushed": "2026-12-08"
@@ -160,7 +160,7 @@
   "anniversary-celebration": {
    "stars": 0,
    "forks": 0,
-   "dl": 52,
+   "dl": 54,
    "ver": "v1.3.0",
    "date": "2026-12-07",
    "rel": [
@@ -220,17 +220,17 @@
     [
      "Validate",
      "success",
-     "2026-12-13"
+     "2026-12-14"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-13"
+     "2026-12-14"
     ],
     [
      "Validate",
      "success",
-     "2026-12-12"
+     "2026-12-13"
     ]
    ],
    "pushed": "2026-11-30"
@@ -259,15 +259,15 @@
     [
      "Validate",
      "success",
+     "2026-12-14"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-13"
     ],
     [
      "Lint",
-     "success",
-     "2026-12-12"
-    ],
-    [
-     "Validate",
      "success",
      "2026-12-12"
     ]
