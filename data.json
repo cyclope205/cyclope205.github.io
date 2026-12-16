@@ -25,17 +25,17 @@
     [
      "Validate",
      "success",
+     "2026-12-16"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-15"
     ],
     [
      "Validate",
      "success",
      "2026-12-14"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-13"
     ]
    ],
    "pushed": "2026-12-08"
@@ -64,17 +64,17 @@
     [
      "Validate",
      "success",
+     "2026-12-16"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-15"
     ],
     [
      "Validate",
      "success",
      "2026-12-14"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-13"
     ]
    ],
    "pushed": "2026-12-08"
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 10,
    "forks": 2,
-   "dl": 1589,
+   "dl": 1590,
    "ver": "v3.0.16",
    "date": "2026-12-07",
    "rel": [
@@ -103,17 +103,17 @@
     [
      "Validate",
      "success",
-     "2026-12-15"
+     "2026-12-16"
     ],
     [
      "Hassfest",
      "success",
-     "2026-12-15"
+     "2026-12-16"
     ],
     [
      "Validate",
      "success",
-     "2026-12-14"
+     "2026-12-15"
     ]
    ],
    "pushed": "2026-12-08"
@@ -121,7 +121,7 @@
   "sidebar-shortcuts": {
    "stars": 1,
    "forks": 0,
-   "dl": 217,
+   "dl": 218,
    "ver": "v1.3.3",
    "date": "2026-12-08",
    "rel": [
@@ -142,17 +142,17 @@
     [
      "Validate",
      "success",
+     "2026-12-16"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-15"
     ],
     [
      "Validate",
      "success",
      "2026-12-14"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-13"
     ]
    ],
    "pushed": "2026-12-08"
@@ -220,15 +220,15 @@
     [
      "Validate with hassfest",
      "success",
+     "2026-12-16"
+    ],
+    [
+     "Validate with hassfest",
+     "success",
      "2026-12-15"
     ],
     [
      "Validate",
-     "success",
-     "2026-12-14"
-    ],
-    [
-     "Validate with hassfest",
      "success",
      "2026-12-14"
     ]
@@ -259,17 +259,17 @@
     [
      "Validate",
      "success",
+     "2026-12-16"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-15"
     ],
     [
      "Validate",
      "success",
      "2026-12-14"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-13"
     ]
    ],
    "pushed": "2026-12-12"
