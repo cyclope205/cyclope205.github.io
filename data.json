@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "repos": {
   "recettes-express": {
    "stars": 5,
@@ -25,17 +25,17 @@
     [
      "Validate",
      "success",
+     "2026-12-20"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-19"
     ],
     [
      "Validate",
      "success",
      "2026-12-18"
-    ],
-    [
-     "Tests",
-     "success",
-     "2026-12-17"
     ]
    ],
    "pushed": "2026-12-17"
@@ -43,7 +43,7 @@
   "suivi-stock-pellet": {
    "stars": 8,
    "forks": 0,
-   "dl": 2289,
+   "dl": 2421,
    "ver": "v1.14.5",
    "date": "2026-12-19",
    "rel": [
@@ -62,17 +62,17 @@
    ],
    "ci": [
     [
+     "Validate",
+     "success",
+     "2026-12-20"
+    ],
+    [
      "Release zip",
      "success",
      "2026-12-19"
     ],
     [
      "Validate",
-     "success",
-     "2026-12-19"
-    ],
-    [
-     "Tests",
      "success",
      "2026-12-19"
     ]
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 10,
    "forks": 2,
-   "dl": 1602,
+   "dl": 1603,
    "ver": "v3.0.16",
    "date": "2026-12-07",
    "rel": [
@@ -103,17 +103,17 @@
     [
      "Validate",
      "success",
-     "2026-12-19"
+     "2026-12-20"
     ],
     [
      "Hassfest",
      "success",
-     "2026-12-19"
+     "2026-12-20"
     ],
     [
      "Validate",
      "success",
-     "2026-12-18"
+     "2026-12-19"
     ]
    ],
    "pushed": "2026-12-08"
@@ -121,7 +121,7 @@
   "sidebar-shortcuts": {
    "stars": 1,
    "forks": 0,
-   "dl": 222,
+   "dl": 223,
    "ver": "v1.3.3",
    "date": "2026-12-08",
    "rel": [
@@ -142,17 +142,17 @@
     [
      "Validate",
      "success",
+     "2026-12-20"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-19"
     ],
     [
      "Validate",
      "success",
      "2026-12-18"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-17"
     ]
    ],
    "pushed": "2026-12-08"
@@ -181,15 +181,15 @@
     [
      "Validate",
      "success",
+     "2026-12-20"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-13"
     ],
     [
      "Lint",
-     "success",
-     "2026-12-08"
-    ],
-    [
-     "Validate",
      "success",
      "2026-12-08"
     ]
@@ -220,17 +220,17 @@
     [
      "Validate",
      "success",
-     "2026-12-19"
+     "2026-12-20"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-19"
+     "2026-12-20"
     ],
     [
      "Validate",
      "success",
-     "2026-12-18"
+     "2026-12-19"
     ]
    ],
    "pushed": "2026-11-30"
@@ -259,15 +259,15 @@
     [
      "Validate",
      "success",
+     "2026-12-20"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-19"
     ],
     [
      "Lint",
-     "success",
-     "2026-12-18"
-    ],
-    [
-     "Validate",
      "success",
      "2026-12-18"
     ]
