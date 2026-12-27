@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2129,
+   "dl": 2150,
    "ver": "v3.1.3",
    "date": "2026-12-27",
    "rel": [
@@ -160,7 +160,7 @@
   "anniversary-celebration": {
    "stars": 1,
    "forks": 0,
-   "dl": 68,
+   "dl": 69,
    "ver": "v1.4.0",
    "date": "2026-12-27",
    "rel": [
@@ -275,9 +275,9 @@
    "pushed": "2026-12-18"
   },
   "mark-lviii-fr": {
-   "stars": 2,
+   "stars": 4,
    "forks": 0,
-   "dl": 19,
+   "dl": 24,
    "ver": "v58-fr.6",
    "date": "2026-12-27",
    "rel": [
