@@ -25,25 +25,25 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
-    ],
-    [
-     "Validate",
-     "success",
      "2026-12-26"
     ],
     [
      "Validate",
      "success",
      "2026-12-25"
+    ],
+    [
+     "Validate",
+     "success",
+     "2026-12-24"
     ]
    ],
    "pushed": "2026-12-17"
   },
   "suivi-stock-pellet": {
-   "stars": 9,
+   "stars": 8,
    "forks": 0,
-   "dl": 2484,
+   "dl": 2485,
    "ver": "v1.14.5",
    "date": "2026-12-19",
    "rel": [
@@ -64,17 +64,17 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
-    ],
-    [
-     "Validate",
-     "success",
      "2026-12-26"
     ],
     [
      "Validate",
      "success",
      "2026-12-25"
+    ],
+    [
+     "Validate",
+     "success",
+     "2026-12-24"
     ]
    ],
    "pushed": "2026-12-19"
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 11,
    "forks": 2,
-   "dl": 2075,
+   "dl": 2107,
    "ver": "v3.1.2",
    "date": "2026-12-25",
    "rel": [
@@ -103,17 +103,17 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
+     "2026-12-26"
     ],
     [
      "Hassfest",
      "success",
-     "2026-12-27"
+     "2026-12-26"
     ],
     [
-     "Validate",
+     "Release zip",
      "success",
-     "2026-12-26"
+     "2026-12-25"
     ]
    ],
    "pushed": "2026-12-25"
@@ -142,17 +142,17 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
-    ],
-    [
-     "Validate",
-     "success",
      "2026-12-26"
     ],
     [
      "Validate",
      "success",
      "2026-12-25"
+    ],
+    [
+     "Validate",
+     "success",
+     "2026-12-24"
     ]
    ],
    "pushed": "2026-12-08"
@@ -181,17 +181,17 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
-    ],
-    [
-     "Validate",
-     "success",
      "2026-12-20"
     ],
     [
      "Validate",
      "success",
      "2026-12-13"
+    ],
+    [
+     "Lint",
+     "success",
+     "2026-12-08"
     ]
    ],
    "pushed": "2026-12-17"
@@ -220,17 +220,17 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
+     "2026-12-26"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-27"
+     "2026-12-26"
     ],
     [
      "Validate",
      "success",
-     "2026-12-26"
+     "2026-12-25"
     ]
    ],
    "pushed": "2026-12-23"
@@ -259,17 +259,17 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
-    ],
-    [
-     "Validate",
-     "success",
      "2026-12-26"
     ],
     [
      "Validate",
      "success",
      "2026-12-25"
+    ],
+    [
+     "Validate",
+     "success",
+     "2026-12-24"
     ]
    ],
    "pushed": "2026-12-18"
@@ -277,10 +277,18 @@
   "mark-lviii-fr": {
    "stars": 0,
    "forks": 0,
-   "dl": 1,
-   "ver": "v58-fr.1",
+   "dl": 3,
+   "ver": "v58-fr.3",
    "date": "2026-12-27",
    "rel": [
+    [
+     "v58-fr.3",
+     "2026-12-27"
+    ],
+    [
+     "v58-fr.2",
+     "2026-12-27"
+    ],
     [
      "v58-fr.1",
      "2026-12-27"
