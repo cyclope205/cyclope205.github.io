@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "repos": {
   "recettes-express": {
    "stars": 5,
@@ -273,6 +273,21 @@
     ]
    ],
    "pushed": "2026-12-18"
+  },
+  "mark-lviii-fr": {
+   "stars": 0,
+   "forks": 0,
+   "dl": 0,
+   "ver": "v58-fr.1",
+   "date": "2026-12-27",
+   "rel": [
+    [
+     "v58-fr.1",
+     "2026-12-27"
+    ]
+   ],
+   "ci": [],
+   "pushed": "2026-12-27"
   }
  }
 }
