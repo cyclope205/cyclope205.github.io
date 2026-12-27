@@ -2,7 +2,7 @@
  "updated": "2026-12-27",
  "repos": {
   "recettes-express": {
-   "stars": 5,
+   "stars": 6,
    "forks": 0,
    "dl": 324,
    "ver": "v1.12.24",
@@ -25,23 +25,23 @@
     [
      "Validate",
      "success",
+     "2026-12-27"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-26"
     ],
     [
      "Validate",
      "success",
      "2026-12-25"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-24"
     ]
    ],
    "pushed": "2026-12-17"
   },
   "suivi-stock-pellet": {
-   "stars": 8,
+   "stars": 10,
    "forks": 0,
    "dl": 2485,
    "ver": "v1.14.5",
@@ -64,28 +64,32 @@
     [
      "Validate",
      "success",
+     "2026-12-27"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-26"
     ],
     [
      "Validate",
      "success",
      "2026-12-25"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-24"
     ]
    ],
    "pushed": "2026-12-19"
   },
   "programme-tnt-fr": {
-   "stars": 11,
+   "stars": 12,
    "forks": 2,
-   "dl": 2107,
-   "ver": "v3.1.2",
-   "date": "2026-12-25",
+   "dl": 2129,
+   "ver": "v3.1.3",
+   "date": "2026-12-27",
    "rel": [
+    [
+     "v3.1.3",
+     "2026-12-27"
+    ],
     [
      "v3.1.2",
      "2026-12-25"
@@ -93,33 +97,29 @@
     [
      "v3.1.2-beta.1",
      "2026-12-25"
-    ],
-    [
-     "v3.1.1",
-     "2026-12-23"
     ]
    ],
    "ci": [
     [
      "Validate",
      "success",
-     "2026-12-26"
-    ],
-    [
-     "Hassfest",
-     "success",
-     "2026-12-26"
+     "2026-12-27"
     ],
     [
      "Release zip",
      "success",
-     "2026-12-25"
+     "2026-12-27"
+    ],
+    [
+     "Hassfest",
+     "success",
+     "2026-12-27"
     ]
    ],
-   "pushed": "2026-12-25"
+   "pushed": "2026-12-27"
   },
   "sidebar-shortcuts": {
-   "stars": 1,
+   "stars": 2,
    "forks": 0,
    "dl": 229,
    "ver": "v1.3.3",
@@ -142,28 +142,32 @@
     [
      "Validate",
      "success",
+     "2026-12-27"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-26"
     ],
     [
      "Validate",
      "success",
      "2026-12-25"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-24"
     ]
    ],
    "pushed": "2026-12-08"
   },
   "anniversary-celebration": {
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
-   "dl": 54,
-   "ver": "v1.3.0",
-   "date": "2026-12-07",
+   "dl": 68,
+   "ver": "v1.4.0",
+   "date": "2026-12-27",
    "rel": [
+    [
+     "v1.4.0",
+     "2026-12-27"
+    ],
     [
      "v1.3.0",
      "2026-12-07"
@@ -171,33 +175,29 @@
     [
      "v1.2.16",
      "2026-12-03"
-    ],
-    [
-     "v1.2.15",
-     "2026-12-01"
     ]
    ],
    "ci": [
     [
      "Validate",
      "success",
-     "2026-12-20"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-13"
+     "2026-12-27"
     ],
     [
      "Lint",
      "success",
-     "2026-12-08"
+     "2026-12-27"
+    ],
+    [
+     "Tests",
+     "success",
+     "2026-12-27"
     ]
    ],
-   "pushed": "2026-12-17"
+   "pushed": "2026-12-27"
   },
   "changelog-traduction": {
-   "stars": 4,
+   "stars": 5,
    "forks": 1,
    "dl": 264,
    "ver": "v2.1.19",
@@ -220,23 +220,23 @@
     [
      "Validate",
      "success",
-     "2026-12-26"
+     "2026-12-27"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-26"
+     "2026-12-27"
     ],
     [
      "Validate",
      "success",
-     "2026-12-25"
+     "2026-12-26"
     ]
    ],
    "pushed": "2026-12-23"
   },
   "suivi-conso-eau": {
-   "stars": 0,
+   "stars": 1,
    "forks": 0,
    "dl": 11,
    "ver": "v0.21.0",
@@ -259,17 +259,17 @@
     [
      "Validate",
      "success",
+     "2026-12-27"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-26"
     ],
     [
      "Validate",
      "success",
      "2026-12-25"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-24"
     ]
    ],
    "pushed": "2026-12-18"
@@ -277,20 +277,20 @@
   "mark-lviii-fr": {
    "stars": 2,
    "forks": 0,
-   "dl": 13,
-   "ver": "v58-fr.5",
+   "dl": 19,
+   "ver": "v58-fr.6",
    "date": "2026-12-27",
    "rel": [
+    [
+     "v58-fr.6",
+     "2026-12-27"
+    ],
     [
      "v58-fr.5",
      "2026-12-27"
     ],
     [
-     "v58-fr.2",
-     "2026-12-27"
-    ],
-    [
-     "v58-fr.1",
+     "v58-fr.4",
      "2026-12-27"
     ]
    ],
