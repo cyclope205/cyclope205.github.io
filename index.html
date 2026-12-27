@@ -316,7 +316,7 @@ function cardHtml(r){
     + '<p>'+esc(r.desc[lang])+'</p>'
     + '<div class="meta"><span class="ver">'+esc(r.ver)+'</span><span>⭐ '+r.stars+'</span><span>⬇ '+r.dl+'</span></div>'
     + '<div class="actions"><a class="btn" href="#/p/'+r.repo+'">'+T.details+'</a>'
-    + (r.dlOnly ? '<a class="btn" target="_blank" rel="noopener" href="https://github.com/cyclope205/'+r.repo+'/releases/latest">'+T.download+'</a>' : '<a class="btn" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>')
+    + (r.dlOnly ? '<a class="btn" target="_blank" rel="noopener" href="https://github.com/cyclope205/Mark-LVIII-FR">'+T.download+'</a>' : '<a class="btn" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>')
     + (r.shot ? '<button type="button" class="btn preview" data-repo="'+r.repo+'">'+T.preview+'</button>' : '')
     + '<a class="btn" target="_blank" rel="noopener" href="https://github.com/cyclope205/'+r.repo+'">'+T.repo+'</a>'
     + '<button type="button" class="btn share" data-repo="'+r.repo+'">'+T.share+'</button>'
@@ -378,7 +378,7 @@ function detailHtml(r){
   return '<section class="detail" style="--k:'+r.k+'"><a class="back" href="#/">'+T.back+'</a>'
    + '<div class="dhead"><div class="ico" aria-hidden="true">'+r.ico+'</div><div><h1>'+esc(r.name)+'</h1><span class="tag">'+T['c_'+r.cat]+' · '+T.latest+' '+esc(r.ver)+' '+T.published+fmtDate(d)+'</span></div></div>'
    + '<p class="lead" style="margin-top:16px">'+esc(r.desc[lang])+'</p>'
-   + '<div class="cta">'+(r.dlOnly ? '<a class="btn primary" target="_blank" rel="noopener" href="https://github.com/cyclope205/'+r.repo+'/releases/latest">'+T.download+'</a>' : '<a class="btn primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>')+'<a class="btn" href="'+base+'">'+T.repo+'</a>'
+   + '<div class="cta">'+(r.dlOnly ? '<a class="btn primary" target="_blank" rel="noopener" href="https://github.com/cyclope205/Mark-LVIII-FR">'+T.download+'</a>' : '<a class="btn primary" href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=cyclope205&amp;repository='+r.repo+'">'+T.install+'</a>')+'<a class="btn" href="'+base+'">'+T.repo+'</a>'
    + (r.shot ? '<button type="button" class="btn preview" data-repo="'+r.repo+'">'+T.preview+'</button>' : '')
    + '<button type="button" class="btn share" data-repo="'+r.repo+'">'+T.share+'</button></div>'
    + '<div class="two"><div class="panel"><h3>'+T.h_hist+'</h3><ul class="list">'+r.rel.map(function(x){return '<li><span><strong>'+esc(x[0])+'</strong> · '+fmtDate(x[1])+'</span><a href="'+base+'/releases/tag/'+encodeURIComponent(x[0])+'">'+T.notes+' ↗</a></li>'}).join('')+'</ul><p class="note">'+T.histNote(fmtDate(dd),r.live)+'</p></div>'
