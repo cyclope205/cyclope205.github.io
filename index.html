@@ -88,6 +88,7 @@ h2{font-size:1.5rem;margin:56px 0 16px;letter-spacing:-.01em}
 .actions{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;align-items:stretch}
 .actions .btn{grid-column:span 2;justify-content:center;text-align:center;padding:9px 6px;font-size:.9rem;border-radius:10px;white-space:nowrap}
 .actions .btn:nth-child(n+4){grid-column:span 3}
+.actions .btn:first-child:nth-last-child(4),.actions .btn:first-child:nth-last-child(4)~.btn{grid-column:span 3}
 .actions a.link{color:var(--muted);font-size:.9rem;text-decoration:none;padding:6px 4px}
 .actions a.link:hover{color:var(--text);text-decoration:underline}
 .share.ok{border-color:var(--ok);color:var(--ok)}
