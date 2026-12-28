@@ -25,17 +25,17 @@
     [
      "Validate",
      "success",
+     "2026-12-28"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-27"
     ],
     [
      "Validate",
      "success",
      "2026-12-26"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-25"
     ]
    ],
    "pushed": "2026-12-17"
@@ -64,17 +64,17 @@
     [
      "Validate",
      "success",
+     "2026-12-28"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-27"
     ],
     [
      "Validate",
      "success",
      "2026-12-26"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-25"
     ]
    ],
    "pushed": "2026-12-19"
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2177,
+   "dl": 2265,
    "ver": "v3.1.3",
    "date": "2026-12-27",
    "rel": [
@@ -103,15 +103,15 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
-    ],
-    [
-     "Release zip",
-     "success",
-     "2026-12-27"
+     "2026-12-28"
     ],
     [
      "Hassfest",
+     "success",
+     "2026-12-28"
+    ],
+    [
+     "Validate",
      "success",
      "2026-12-27"
     ]
@@ -142,17 +142,17 @@
     [
      "Validate",
      "success",
+     "2026-12-28"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-27"
     ],
     [
      "Validate",
      "success",
      "2026-12-26"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-25"
     ]
    ],
    "pushed": "2026-12-08"
@@ -160,7 +160,7 @@
   "anniversary-celebration": {
    "stars": 1,
    "forks": 0,
-   "dl": 71,
+   "dl": 78,
    "ver": "v1.4.0",
    "date": "2026-12-27",
    "rel": [
@@ -220,17 +220,17 @@
     [
      "Validate",
      "success",
-     "2026-12-27"
+     "2026-12-28"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-27"
+     "2026-12-28"
     ],
     [
      "Validate",
      "success",
-     "2026-12-26"
+     "2026-12-27"
     ]
    ],
    "pushed": "2026-12-23"
@@ -259,25 +259,25 @@
     [
      "Validate",
      "success",
+     "2026-12-28"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-27"
     ],
     [
      "Validate",
      "success",
      "2026-12-26"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-25"
     ]
    ],
    "pushed": "2026-12-18"
   },
   "mark-lviii-fr": {
-   "stars": 5,
+   "stars": 6,
    "forks": 0,
-   "dl": 29,
+   "dl": 32,
    "ver": "v58-fr.6",
    "date": "2026-12-27",
    "rel": [
