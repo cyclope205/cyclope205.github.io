@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "repos": {
   "recettes-express": {
    "stars": 6,
    "forks": 0,
-   "dl": 324,
+   "dl": 325,
    "ver": "v1.12.24",
    "date": "2026-12-07",
    "rel": [
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2150,
+   "dl": 2177,
    "ver": "v3.1.3",
    "date": "2026-12-27",
    "rel": [
@@ -160,7 +160,7 @@
   "anniversary-celebration": {
    "stars": 1,
    "forks": 0,
-   "dl": 69,
+   "dl": 71,
    "ver": "v1.4.0",
    "date": "2026-12-27",
    "rel": [
@@ -275,9 +275,9 @@
    "pushed": "2026-12-18"
   },
   "mark-lviii-fr": {
-   "stars": 4,
+   "stars": 5,
    "forks": 0,
-   "dl": 24,
+   "dl": 29,
    "ver": "v58-fr.6",
    "date": "2026-12-27",
    "rel": [
