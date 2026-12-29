@@ -25,17 +25,17 @@
     [
      "Validate",
      "success",
+     "2026-12-29"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-28"
     ],
     [
      "Validate",
      "success",
      "2026-12-27"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-26"
     ]
    ],
    "pushed": "2026-12-17"
@@ -64,17 +64,17 @@
     [
      "Validate",
      "success",
+     "2026-12-29"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-28"
     ],
     [
      "Validate",
      "success",
      "2026-12-27"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-26"
     ]
    ],
    "pushed": "2026-12-19"
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2348,
+   "dl": 2375,
    "ver": "v3.1.4",
    "date": "2026-12-28",
    "rel": [
@@ -101,17 +101,17 @@
    ],
    "ci": [
     [
-     "Release zip",
-     "success",
-     "2026-12-28"
-    ],
-    [
      "Validate",
      "success",
-     "2026-12-28"
+     "2026-12-29"
     ],
     [
      "Hassfest",
+     "success",
+     "2026-12-29"
+    ],
+    [
+     "Release zip",
      "success",
      "2026-12-28"
     ]
@@ -121,7 +121,7 @@
   "sidebar-shortcuts": {
    "stars": 2,
    "forks": 0,
-   "dl": 254,
+   "dl": 261,
    "ver": "v1.4.0",
    "date": "2026-12-28",
    "rel": [
@@ -140,17 +140,17 @@
    ],
    "ci": [
     [
+     "Validate",
+     "success",
+     "2026-12-29"
+    ],
+    [
      "Release zip",
      "success",
      "2026-12-28"
     ],
     [
      "Validate",
-     "success",
-     "2026-12-28"
-    ],
-    [
-     "Tests",
      "success",
      "2026-12-28"
     ]
@@ -160,7 +160,7 @@
   "anniversary-celebration": {
    "stars": 1,
    "forks": 0,
-   "dl": 80,
+   "dl": 81,
    "ver": "v1.4.0",
    "date": "2026-12-27",
    "rel": [
@@ -220,17 +220,17 @@
     [
      "Validate",
      "success",
-     "2026-12-28"
+     "2026-12-29"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-28"
+     "2026-12-29"
     ],
     [
      "Validate",
      "success",
-     "2026-12-27"
+     "2026-12-28"
     ]
    ],
    "pushed": "2026-12-23"
@@ -238,10 +238,14 @@
   "suivi-conso-eau": {
    "stars": 1,
    "forks": 0,
-   "dl": 15,
-   "ver": "v0.21.1",
-   "date": "2026-12-28",
+   "dl": 18,
+   "ver": "v0.21.2",
+   "date": "2026-12-29",
    "rel": [
+    [
+     "v0.21.2",
+     "2026-12-29"
+    ],
     [
      "v0.21.1",
      "2026-12-28"
@@ -249,35 +253,31 @@
     [
      "v0.21.0",
      "2026-12-18"
-    ],
-    [
-     "v0.20.3",
-     "2026-12-12"
     ]
    ],
    "ci": [
     [
-     "Release zip",
-     "success",
-     "2026-12-28"
-    ],
-    [
      "Validate",
      "success",
-     "2026-12-28"
+     "2026-12-29"
     ],
     [
      "Tests",
      "success",
-     "2026-12-28"
+     "2026-12-29"
+    ],
+    [
+     "Lint",
+     "success",
+     "2026-12-29"
     ]
    ],
-   "pushed": "2026-12-28"
+   "pushed": "2026-12-29"
   },
   "mark-lviii-fr": {
    "stars": 7,
    "forks": 0,
-   "dl": 43,
+   "dl": 45,
    "ver": "v58-fr.6",
    "date": "2026-12-27",
    "rel": [
