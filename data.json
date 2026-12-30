@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2756,
+   "dl": 2759,
    "ver": "v3.1.5",
    "date": "2026-12-29",
    "rel": [
@@ -273,6 +273,37 @@
     ]
    ],
    "pushed": "2026-12-29"
+  },
+  "suivi-chaine-free": {
+   "stars": 0,
+   "forks": 0,
+   "dl": 4,
+   "ver": "v0.6.9",
+   "date": "2026-12-30",
+   "rel": [
+    [
+     "v0.6.9",
+     "2026-12-30"
+    ]
+   ],
+   "ci": [
+    [
+     "Validate",
+     "success",
+     "2026-12-30"
+    ],
+    [
+     "Lint",
+     "success",
+     "2026-12-30"
+    ],
+    [
+     "Tests",
+     "success",
+     "2026-12-30"
+    ]
+   ],
+   "pushed": "2026-12-30"
   },
   "mark-lviii-fr": {
    "stars": 7,
