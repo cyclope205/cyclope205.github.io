@@ -2,7 +2,7 @@
 
 Site : **https://cyclope205.github.io**
 
-Sept intégrations open source pour Home Assistant. Six sont disponibles dans la bibliothèque officielle HACS : il suffit de les rechercher dans HACS. **Suivi Conso Eau** s'installe en ajoutant le dépôt comme dépôt personnalisé dans HACS.
+Huit intégrations open source pour Home Assistant. Sept sont disponibles dans la bibliothèque officielle HACS : il suffit de les rechercher dans HACS. **Suivi Chaîne Free** (bêta) s'installe en ajoutant le dépôt comme dépôt personnalisé dans HACS.
 
 | Intégration | Description |
 |---|---|
@@ -13,6 +13,7 @@ Sept intégrations open source pour Home Assistant. Six sont disponibles dans la
 | [Anniversary Celebration](https://github.com/cyclope205/anniversary-celebration) | Anniversaires des vivants et souvenirs des personnes décédées, avec carte et notifications. |
 | [Changelog Traduction](https://github.com/cyclope205/changelog-traduction) | Traduction des notes de version des mises à jour disponibles (HACS, modules complémentaires, HA Core). |
 | [Suivi Conso Eau](https://github.com/cyclope205/suivi-conso-eau) | Suivi du volume, du coût TTC et du prix au m³ de l'eau à partir des factures papier (photo lue par IA ou import CSV), avec carte Lovelace intégrée. |
+| [Suivi Chaîne Free](https://github.com/cyclope205/suivi-chaine-free) | Chaîne en cours du Freebox Player, avec logo, programme et carte TV (bêta). |
 
 ## Installation
 
