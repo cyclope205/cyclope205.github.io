@@ -25,17 +25,17 @@
     [
      "Validate",
      "success",
+     "2026-12-30"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-29"
     ],
     [
      "Validate",
      "success",
      "2026-12-28"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-27"
     ]
    ],
    "pushed": "2026-12-17"
@@ -64,17 +64,17 @@
     [
      "Validate",
      "success",
+     "2026-12-30"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-29"
     ],
     [
      "Validate",
      "success",
      "2026-12-28"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-27"
     ]
    ],
    "pushed": "2026-12-19"
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2548,
+   "dl": 2668,
    "ver": "v3.1.5",
    "date": "2026-12-29",
    "rel": [
@@ -103,15 +103,15 @@
     [
      "Validate",
      "success",
-     "2026-12-29"
+     "2026-12-30"
     ],
     [
-     "Tests",
+     "Hassfest",
      "success",
-     "2026-12-29"
+     "2026-12-30"
     ],
     [
-     "Release zip",
+     "Validate",
      "success",
      "2026-12-29"
     ]
@@ -121,7 +121,7 @@
   "sidebar-shortcuts": {
    "stars": 2,
    "forks": 0,
-   "dl": 267,
+   "dl": 270,
    "ver": "v1.4.0",
    "date": "2026-12-28",
    "rel": [
@@ -142,15 +142,15 @@
     [
      "Validate",
      "success",
+     "2026-12-30"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-29"
     ],
     [
      "Release zip",
-     "success",
-     "2026-12-28"
-    ],
-    [
-     "Validate",
      "success",
      "2026-12-28"
     ]
@@ -220,17 +220,17 @@
     [
      "Validate",
      "success",
-     "2026-12-29"
+     "2026-12-30"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-29"
+     "2026-12-30"
     ],
     [
      "Validate",
      "success",
-     "2026-12-28"
+     "2026-12-29"
     ]
    ],
    "pushed": "2026-12-23"
@@ -259,15 +259,15 @@
     [
      "Validate",
      "success",
-     "2026-12-29"
+     "2026-12-30"
     ],
     [
-     "Tests",
+     "Validate",
      "success",
      "2026-12-29"
     ],
     [
-     "Lint",
+     "Tests",
      "success",
      "2026-12-29"
     ]
