@@ -43,7 +43,7 @@
   "suivi-stock-pellet": {
    "stars": 10,
    "forks": 0,
-   "dl": 2488,
+   "dl": 2489,
    "ver": "v1.14.5",
    "date": "2026-12-19",
    "rel": [
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2763,
+   "dl": 2781,
    "ver": "v3.1.5",
    "date": "2026-12-29",
    "rel": [
@@ -103,17 +103,17 @@
     [
      "Validate",
      "success",
-     "2026-12-31"
+     "2026-12-29"
     ],
     [
-     "Hassfest",
+     "Tests",
      "success",
-     "2026-12-31"
+     "2026-12-29"
     ],
     [
-     "Validate",
+     "Release zip",
      "success",
-     "2026-12-30"
+     "2026-12-29"
     ]
    ],
    "pushed": "2026-12-29"
@@ -160,7 +160,7 @@
   "anniversary-celebration": {
    "stars": 1,
    "forks": 0,
-   "dl": 82,
+   "dl": 84,
    "ver": "v1.4.0",
    "date": "2026-12-27",
    "rel": [
@@ -277,7 +277,7 @@
   "suivi-chaine-free": {
    "stars": 0,
    "forks": 0,
-   "dl": 10,
+   "dl": 11,
    "ver": "v0.6.10",
    "date": "2026-12-30",
    "rel": [
