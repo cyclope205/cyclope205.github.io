@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2781,
+   "dl": 2788,
    "ver": "v3.1.5",
    "date": "2026-12-29",
    "rel": [
@@ -103,17 +103,17 @@
     [
      "Validate",
      "success",
-     "2026-12-29"
+     "2026-12-31"
     ],
     [
-     "Tests",
+     "Hassfest",
      "success",
-     "2026-12-29"
+     "2026-12-31"
     ],
     [
-     "Release zip",
+     "Validate",
      "success",
-     "2026-12-29"
+     "2026-12-30"
     ]
    ],
    "pushed": "2026-12-29"
@@ -121,7 +121,7 @@
   "sidebar-shortcuts": {
    "stars": 2,
    "forks": 0,
-   "dl": 279,
+   "dl": 281,
    "ver": "v1.4.0",
    "date": "2026-12-28",
    "rel": [
@@ -277,7 +277,7 @@
   "suivi-chaine-free": {
    "stars": 0,
    "forks": 0,
-   "dl": 11,
+   "dl": 12,
    "ver": "v0.6.10",
    "date": "2026-12-30",
    "rel": [
@@ -312,7 +312,7 @@
   "mark-lviii-fr": {
    "stars": 7,
    "forks": 0,
-   "dl": 54,
+   "dl": 55,
    "ver": "v58-fr.6",
    "date": "2026-12-27",
    "rel": [
