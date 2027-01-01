@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "repos": {
   "recettes-express": {
    "stars": 6,
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2788,
+   "dl": 2793,
    "ver": "v3.1.5",
    "date": "2026-12-29",
    "rel": [
@@ -121,7 +121,7 @@
   "sidebar-shortcuts": {
    "stars": 2,
    "forks": 0,
-   "dl": 281,
+   "dl": 282,
    "ver": "v1.4.0",
    "date": "2026-12-28",
    "rel": [
@@ -160,7 +160,7 @@
   "anniversary-celebration": {
    "stars": 1,
    "forks": 0,
-   "dl": 84,
+   "dl": 85,
    "ver": "v1.4.0",
    "date": "2026-12-27",
    "rel": [
@@ -238,7 +238,7 @@
   "suivi-conso-eau": {
    "stars": 1,
    "forks": 0,
-   "dl": 19,
+   "dl": 20,
    "ver": "v0.21.2",
    "date": "2026-12-29",
    "rel": [
@@ -312,7 +312,7 @@
   "mark-lviii-fr": {
    "stars": 7,
    "forks": 0,
-   "dl": 55,
+   "dl": 56,
    "ver": "v58-fr.6",
    "date": "2026-12-27",
    "rel": [
