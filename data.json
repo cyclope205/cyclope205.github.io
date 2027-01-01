@@ -25,17 +25,17 @@
     [
      "Validate",
      "success",
+     "2027-01-01"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-31"
     ],
     [
      "Validate",
      "success",
      "2026-12-30"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-29"
     ]
    ],
    "pushed": "2026-12-17"
@@ -43,7 +43,7 @@
   "suivi-stock-pellet": {
    "stars": 10,
    "forks": 0,
-   "dl": 2489,
+   "dl": 2490,
    "ver": "v1.14.5",
    "date": "2026-12-19",
    "rel": [
@@ -64,17 +64,17 @@
     [
      "Validate",
      "success",
+     "2027-01-01"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-31"
     ],
     [
      "Validate",
      "success",
      "2026-12-30"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-29"
     ]
    ],
    "pushed": "2026-12-19"
@@ -82,7 +82,7 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2793,
+   "dl": 2803,
    "ver": "v3.1.5",
    "date": "2026-12-29",
    "rel": [
@@ -103,17 +103,17 @@
     [
      "Validate",
      "success",
-     "2026-12-31"
+     "2027-01-01"
     ],
     [
      "Hassfest",
      "success",
-     "2026-12-31"
+     "2027-01-01"
     ],
     [
      "Validate",
      "success",
-     "2026-12-30"
+     "2026-12-31"
     ]
    ],
    "pushed": "2026-12-29"
@@ -142,17 +142,17 @@
     [
      "Validate",
      "success",
+     "2027-01-01"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-31"
     ],
     [
      "Validate",
      "success",
      "2026-12-30"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-29"
     ]
    ],
    "pushed": "2026-12-28"
@@ -220,17 +220,17 @@
     [
      "Validate",
      "success",
-     "2026-12-31"
+     "2027-01-01"
     ],
     [
      "Validate with hassfest",
      "success",
-     "2026-12-31"
+     "2027-01-01"
     ],
     [
      "Validate",
      "success",
-     "2026-12-30"
+     "2026-12-31"
     ]
    ],
    "pushed": "2026-12-23"
@@ -259,17 +259,17 @@
     [
      "Validate",
      "success",
+     "2027-01-01"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-31"
     ],
     [
      "Validate",
      "success",
      "2026-12-30"
-    ],
-    [
-     "Validate",
-     "success",
-     "2026-12-29"
     ]
    ],
    "pushed": "2026-12-29"
@@ -294,15 +294,15 @@
     [
      "Validate",
      "success",
+     "2027-01-01"
+    ],
+    [
+     "Validate",
+     "success",
      "2026-12-31"
     ],
     [
      "Release zip",
-     "success",
-     "2026-12-30"
-    ],
-    [
-     "Tests",
      "success",
      "2026-12-30"
     ]
