@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "repos": {
   "recettes-express": {
    "stars": 6,
@@ -43,7 +43,7 @@
   "suivi-stock-pellet": {
    "stars": 10,
    "forks": 0,
-   "dl": 2491,
+   "dl": 2493,
    "ver": "v1.14.5",
    "date": "2026-12-19",
    "rel": [
@@ -82,10 +82,14 @@
   "programme-tnt-fr": {
    "stars": 12,
    "forks": 2,
-   "dl": 2813,
-   "ver": "v3.1.5",
-   "date": "2026-12-29",
+   "dl": 2826,
+   "ver": "v3.1.6",
+   "date": "2027-01-01",
    "rel": [
+    [
+     "v3.1.6",
+     "2027-01-01"
+    ],
     [
      "v3.1.5",
      "2026-12-29"
@@ -93,15 +97,11 @@
     [
      "v3.1.4",
      "2026-12-28"
-    ],
-    [
-     "v3.1.3",
-     "2026-12-27"
     ]
    ],
    "ci": [
     [
-     "Validate",
+     "Release zip",
      "success",
      "2027-01-01"
     ],
@@ -113,15 +113,15 @@
     [
      "Validate",
      "success",
-     "2026-12-31"
+     "2027-01-01"
     ]
    ],
-   "pushed": "2026-12-29"
+   "pushed": "2027-01-01"
   },
   "sidebar-shortcuts": {
    "stars": 2,
    "forks": 0,
-   "dl": 282,
+   "dl": 283,
    "ver": "v1.4.0",
    "date": "2026-12-28",
    "rel": [
@@ -160,7 +160,7 @@
   "anniversary-celebration": {
    "stars": 1,
    "forks": 0,
-   "dl": 85,
+   "dl": 86,
    "ver": "v1.4.0",
    "date": "2026-12-27",
    "rel": [
